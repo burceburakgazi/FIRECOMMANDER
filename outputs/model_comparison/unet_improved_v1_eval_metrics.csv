@@ -1,0 +1,2 @@
+Model,Partition,EvaluationSamples,Threshold,BestEpoch,TrainingImages,ValidationImages,ValidPixels,TP,FP,FN,TN,IoU,Dice,Precision,Recall,Accuracy
+UNetImprovedV1,eval_zarr_comparison,1877,0.8600000000000001,7,1500,300,7500385,40468,98767,62126,7299024,0.20097238293413322,0.3346827717105889,0.2906453118827881,0.39444801840263566,0.9785487011666735
