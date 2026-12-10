@@ -1,0 +1,23 @@
+FIRECOMMANDER - Resource Allocation Evaluation
+Historical observation date: 2021-08-05
+
+Optimization settings:
+Total crews: 10
+Maximum crews per zone: 3
+Marginal benefits: [0.5, 0.25, 0.1]
+
+Evaluation results:
+Greedy allocated crews: 10
+CP-SAT allocated crews: 10
+Greedy utility: 96.30
+CP-SAT utility: 96.30
+Utility difference: 0.00
+Identical allocation: True
+Identical utility: True
+Resource constraints: PASSED
+
+Limitations:
+Fire activity is based on satellite detections.
+Marginal benefits are hypothetical.
+The objective does not represent measured suppression success.
+Solver optimality status must be verified separately.
