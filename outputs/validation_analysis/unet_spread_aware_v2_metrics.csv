@@ -1,0 +1,2 @@
+Model,Partition,ValidationImages,Threshold,BestEpoch,ExtraNewFireWeight,ValidPixels,ActualFirePixels,TP,FP,FN,TN,IoU,Dice,Precision,Recall,Accuracy
+UNetSpreadAwareV2,train_zarr_validation,300,0.91,8,2.0,1205283,14599,7624,15787,6975,1174897,0.2509050220496281,0.40115759010786634,0.3256588783050703,0.5222275498321803,0.9811148087212713
