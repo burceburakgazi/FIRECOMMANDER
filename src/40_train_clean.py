@@ -14,6 +14,7 @@ import csv
 import importlib
 import json
 import random
+from functools import partial
 from pathlib import Path
 from time import perf_counter
 
@@ -26,7 +27,10 @@ from torch.optim.swa_utils import AveragedModel, get_ema_multi_avg_fn, update_bn
 final = importlib.import_module("37_final_eval")
 base = importlib.import_module("28_train_unet_v5b")
 resatt = importlib.import_module("44_attention_unet")
-ARCHITECTURES = {"unet": final.UNet, "resatt": resatt.ResAttUNet}
+ARCHITECTURES = {
+    "unet": final.UNet, "resatt": resatt.ResAttUNet,
+    "wide": partial(resatt.ScaledUNet, width=64), "narrow": partial(resatt.ScaledUNet, width=16),
+}
 
 ROOT = Path(__file__).resolve().parent.parent
 SPLIT = ROOT / "outputs" / "clean_split" / "split_v1.npz"
@@ -38,6 +42,30 @@ def wind_stats():
     """Mean and std used to normalize the wind direction channel."""
     stats = final.data.pd.read_csv(final.data.STATS_PATH).set_index("channel")
     return float(stats.loc["th", "mean"]), float(stats.loc["th", "std"])
+
+
+def shift(x, y, m, generator, limit=16):
+    """Translate each sample by up to `limit` pixels. Uncovered pixels get the
+    training mean as input and are left out of the loss."""
+    x2, y2, m2 = torch.zeros_like(x), torch.zeros_like(y), torch.zeros_like(m)
+    offsets = torch.randint(-limit, limit + 1, (len(x), 2), generator=generator).tolist()
+    size = x.shape[-1]
+    for i, (down, right) in enumerate(offsets):
+        to = (..., slice(max(down, 0), size + min(down, 0)), slice(max(right, 0), size + min(right, 0)))
+        source = (..., slice(max(-down, 0), size + min(-down, 0)), slice(max(-right, 0), size + min(-right, 0)))
+        x2[i][to], y2[i][to], m2[i][to] = x[i][source], y[i][source], m[i][source]
+    return x2, y2, m2
+
+
+def focal_dice(logits, target, mask, gamma=2.0):
+    """Focal loss on the fire/background pixels plus the same soft Dice term."""
+    logits = logits.float()
+    bce = torch.nn.functional.binary_cross_entropy_with_logits(logits, target, reduction="none")
+    focal = ((1 - torch.exp(-bce)) ** gamma * bce * mask).sum() / mask.sum().clamp_min(1)
+    probability = logits.sigmoid() * mask
+    overlap = (probability * target * mask).sum((1, 2, 3))
+    total = probability.sum((1, 2, 3)) + (target * mask).sum((1, 2, 3))
+    return 10 * focal + (1 - (2 * overlap + 1) / (total + 1)).mean()
 
 
 def add_features(x):
@@ -107,6 +135,8 @@ def main():
     parser.add_argument("--pos-weight", type=float, default=base.POS_WEIGHT, help="BCE weight of fire pixels")
     parser.add_argument("--weight-decay", type=float, default=base.WEIGHT_DECAY)
     parser.add_argument("--arch", choices=list(ARCHITECTURES), default="unet")
+    parser.add_argument("--shift", action="store_true", help="random translations")
+    parser.add_argument("--focal", action="store_true", help="focal + Dice loss")
     parser.add_argument("--name", default=None)
     args = parser.parse_args()
     if not torch.cuda.is_available():
@@ -132,6 +162,7 @@ def main():
             name += f"_wd{args.weight_decay:g}"
         if args.arch != "unet":
             name += f"_{args.arch}"
+        name += ("_shift" if args.shift else "") + ("_focal" if args.focal else "")
     dropped = [final.data.INPUT_CHANNELS.index(c) for c in args.drop]
 
     run = RUNS / f"{name}_seed{args.seed}"
@@ -168,22 +199,31 @@ def main():
     shuffle = torch.Generator().manual_seed(args.seed)
     flips = torch.Generator("cuda").manual_seed(args.seed)
     wind = wind_stats()
+    moves = torch.Generator().manual_seed(args.seed)
 
     stop_x, stop_truth, stop_valid = splits["stop"]
     grid = np.arange(10, 91, 5) / 100.0
     best, best_epoch, best_state, history = -1.0, 0, None, []
+    def training_batch(index):
+        """One batch exactly as the network sees it, including augmentation."""
+        inputs, target, mask = train_x[index], train_y[index], train_m[index]
+        if args.augment:
+            pick = torch.rand(2, len(index), device="cuda", generator=flips) < 0.5
+            inputs, target, mask = flip(inputs, target, mask, pick[0], pick[1], *wind)
+        if args.shift:
+            inputs, target, mask = shift(inputs, target, mask, moves)
+        return inputs.contiguous(memory_format=layout), target, mask
+
     for epoch in range(1, base.MAX_EPOCHS + 1):
         net.train()
         total = torch.zeros((), device="cuda")
         for index in torch.randperm(len(train_ids), generator=shuffle).cuda().split(BATCH):
-            inputs, target, mask = train_x[index], train_y[index], train_m[index]
-            if args.augment:
-                pick = torch.rand(2, len(index), device="cuda", generator=flips) < 0.5
-                inputs, target, mask = flip(inputs, target, mask, pick[0], pick[1], *wind)
-            inputs = inputs.contiguous(memory_format=layout)
+            inputs, target, mask = training_batch(index)
             optimizer.zero_grad(set_to_none=True)
             with torch.amp.autocast("cuda", dtype=torch.bfloat16):
-                loss = base.masked_bce_dice(net(inputs), target, mask, args.pos_weight)
+                logits = net(inputs)
+                loss = (focal_dice(logits, target, mask) if args.focal
+                        else base.masked_bce_dice(logits, target, mask, args.pos_weight))
             loss.backward()
             torch.nn.utils.clip_grad_norm_(net.parameters(), base.GRAD_CLIP_NORM)
             optimizer.step()
@@ -207,14 +247,16 @@ def main():
 
     model = ema.module
     model.load_state_dict(best_state)
-    update_bn((train_x[i:i + BATCH] for i in range(0, len(train_ids), BATCH)), model)
+    # Batch statistics must come from the same kind of input the weights were trained on.
+    order = torch.arange(len(train_ids), device="cuda")
+    update_bn((training_batch(index)[0] for index in order.split(BATCH)), model)
     x, truth, valid = splits["threshold"]
     threshold = final.select_threshold(predict(model, x), truth, valid)
     x, truth, valid = splits["dev"]
     scores = predict(model, x)
     result = dict(
         Name=name, Seed=args.seed, Augment=args.augment, Dropped=args.drop, Features=args.features,
-        Arch=args.arch, PosWeight=args.pos_weight, WeightDecay=args.weight_decay, TrainImages=len(train_ids), BestEpoch=best_epoch,
+        Arch=args.arch, Shift=args.shift, Focal=args.focal, PosWeight=args.pos_weight, WeightDecay=args.weight_decay, TrainImages=len(train_ids), BestEpoch=best_epoch,
         Threshold=threshold, **final.metrics(final.counts(scores >= np.float32(threshold), truth, valid)),
         AP=float(average_precision_score(truth[valid], scores[valid])),
         Seconds=round(perf_counter() - start),

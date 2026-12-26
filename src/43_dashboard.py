@@ -300,6 +300,10 @@ def experiment_label(name):
         "v5b_n6000_pw1": "Yangın ağırlığı 1",
         "v5b_n6000_wd0.1": "Güçlü ağırlık azaltma",
         "v5b_n6000_resatt": "Artık + dikkat U-Net",
+        "v5b_n6000_shift": "Kaydırma ile artırma",
+        "v5b_n6000_focal": "Focal kayıp",
+        "v5b_n6000_wide": "İki kat geniş model",
+        "v5b_n6000_narrow": "Yarı genişlikte model",
     }
     return labels.get(name, name)
 

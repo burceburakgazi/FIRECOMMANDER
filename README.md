@@ -124,11 +124,15 @@ Tek seed (42). Referans ortalaması %43,5 ± 0,36.
 | Deney | Dice |
 |---|---|
 | Tüm eğitim verisi (6000 yerine 12447 karo) | %43,5 |
+| İki kat geniş model | %43,3 |
 | Güçlü weight decay (0,1) | %43,1 |
 | Ek girdiler (yangına uzaklık, eğim, rüzgâr bileşenleri) | %43,1 |
 | Artık bağlantılı + dikkat kapılı U-Net | %43,1 |
 | 4 hava kanalını çıkarmak | %43,0 |
+| Rastgele kaydırma ile veri artırma | %42,9 |
 | Yangın pikseli ağırlığı 1 | %42,9 |
+| Yarı genişlikte model | %42,7 |
+| Focal + Dice kaybı | %41,9 |
 | Çevirme ile veri artırma | %41,8 |
 | 11 farklı modelin ortalaması | %43,9 |
 

@@ -58,3 +58,19 @@ class ResAttUNet(base.UNet):
             d = up(d)
             d = decode(torch.cat([d, gate(skip, d)], dim=1))
         return self.output(d)
+
+
+class ScaledUNet(base.UNet):
+    """Step 11 U-Net with every channel count scaled to the given first width."""
+
+    def __init__(self, in_channels=12, out_channels=1, width=32):
+        super().__init__(in_channels, out_channels)
+        w = width
+        self.enc1 = base.DoubleConv(in_channels, w)
+        self.enc2 = base.DoubleConv(w, 2 * w)
+        self.enc3 = base.DoubleConv(2 * w, 4 * w)
+        self.bottleneck = base.DoubleConv(4 * w, 8 * w)
+        self.up3, self.dec3 = nn.ConvTranspose2d(8 * w, 4 * w, 2, 2), base.DoubleConv(8 * w, 4 * w)
+        self.up2, self.dec2 = nn.ConvTranspose2d(4 * w, 2 * w, 2, 2), base.DoubleConv(4 * w, 2 * w)
+        self.up1, self.dec1 = nn.ConvTranspose2d(2 * w, w, 2, 2), base.DoubleConv(2 * w, w)
+        self.output = nn.Conv2d(w, out_channels, 1)
