@@ -1,0 +1,27 @@
+{
+  "Members": [
+    "v5b_n12447_seed42",
+    "v5b_n6000_feat_seed42",
+    "v5b_n6000_flip_seed42",
+    "v5b_n6000_no-tmmx-tmmn-sph-vs_seed42",
+    "v5b_n6000_pw1_seed42",
+    "v5b_n6000_seed42",
+    "v5b_n6000_seed43",
+    "v5b_n6000_seed44",
+    "v5b_n6000_seed45",
+    "v5b_n6000_seed46",
+    "v5b_n6000_wd0.1_seed42"
+  ],
+  "Ensemble": {
+    "Threshold": 0.5,
+    "Dice": 0.43916818158650334,
+    "IoU": 0.28136803491928725,
+    "Precision": 0.4024944722992121,
+    "Recall": 0.4831950052340362,
+    "TP": 25849,
+    "FP": 38373,
+    "FN": 27647,
+    "TN": 5956133,
+    "AP": 0.4005580488261388
+  }
+}

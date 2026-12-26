@@ -1,0 +1,23 @@
+{
+  "Name": "v5b_n6000_wd0.1",
+  "Seed": 42,
+  "Augment": false,
+  "Dropped": [],
+  "Features": false,
+  "PosWeight": 3.0,
+  "WeightDecay": 0.1,
+  "TrainImages": 6000,
+  "BestEpoch": 14,
+  "Threshold": 0.63,
+  "Dice": 0.431429949873662,
+  "IoU": 0.27504665783903826,
+  "Precision": 0.3834581001526274,
+  "Recall": 0.49312098100792584,
+  "TP": 26380,
+  "FP": 42415,
+  "FN": 27116,
+  "TN": 5952091,
+  "AP": 0.3868263097744994,
+  "Seconds": 365,
+  "PersistenceDice": 0.293709304202766
+}

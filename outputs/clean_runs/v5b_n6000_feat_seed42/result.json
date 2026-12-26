@@ -1,0 +1,21 @@
+{
+  "Name": "v5b_n6000_feat",
+  "Seed": 42,
+  "Augment": false,
+  "Dropped": [],
+  "Features": true,
+  "TrainImages": 6000,
+  "BestEpoch": 17,
+  "Threshold": 0.24,
+  "Dice": 0.43099236169094224,
+  "IoU": 0.27469105386601494,
+  "Precision": 0.36747877445551863,
+  "Recall": 0.5210483026768357,
+  "TP": 27874,
+  "FP": 47978,
+  "FN": 25622,
+  "TN": 5946528,
+  "AP": 0.3876686694577796,
+  "Seconds": 440,
+  "PersistenceDice": 0.293709304202766
+}
