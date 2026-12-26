@@ -1,0 +1,7 @@
+Group,Tiles,Eligible,Constant,Nonfinite,DistinctMaps,RepeatsWithinGroup
+train,6000,6000,0,0,4363,1637
+historical,300,300,0,0,264,36
+stop,500,500,0,0,446,54
+threshold,500,500,0,0,448,52
+dev500,500,500,0,0,445,55
+outside_plan,6679,6679,0,0,4835,1844

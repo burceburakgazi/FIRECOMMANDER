@@ -1,0 +1,7 @@
+dev500 is reused for model development. Prior inspection cannot be ruled out. No claim of a blinded or independent final test is made.
+New paired runs: epoch selection uses FP16 autocast and micro-Dice on stop500. Threshold selection and reported metrics use FP32 inference. Archived models retain their saved threshold and original epoch selection.
+Previous-no-fire average precision pools valid pixels where previous == 0. Missing older values are left blank, not imputed.
+Distance bins are exploratory. Delta = V5c minus V5b. Intervals are unadjusted paired t intervals over seeds, conditional on these images. Undefined values are excluded in pairs. The distance plane is constant on tiles without observed prior fire. Feature encoding and learned weights also change. Distance effects cannot be isolated here.
+Only the overall dev500 Dice rule determines promotion in new runs. Failure to meet it does not establish equivalence or inferiority. Image intervals do not correct for event clusters.
+Reserved indices in split_plan.npz are excluded. Keep them untouched for one final confirmation.
+Source files differing across included pairs: none detected

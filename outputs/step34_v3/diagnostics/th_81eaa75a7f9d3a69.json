@@ -1,0 +1,90 @@
+{
+  "label": "dev500",
+  "settings": {
+    "unit": "",
+    "fills": [
+      -1.0
+    ],
+    "ambiguous": [],
+    "storage_fill": "nan",
+    "scale": "1",
+    "offset": "0",
+    "tolerance": 0.0001,
+    "max_unknown_fraction": 0.01
+  },
+  "total": 2048000,
+  "nonfinite": 0,
+  "declared_or_minus1": 0,
+  "near_boundary": 0,
+  "unknown": 6292,
+  "affected_images": 12,
+  "missing": 6292,
+  "unknown_fraction": 0.003072265625,
+  "examples": [
+    {
+      "id": 1036,
+      "row": 5,
+      "col": 45,
+      "value": 627.67236328125
+    },
+    {
+      "id": 1036,
+      "row": 6,
+      "col": 36,
+      "value": 681.0364379882812
+    },
+    {
+      "id": 1036,
+      "row": 6,
+      "col": 43,
+      "value": 379.19403076171875
+    },
+    {
+      "id": 2435,
+      "row": 0,
+      "col": 46,
+      "value": -98.61875915527344
+    },
+    {
+      "id": 2435,
+      "row": 0,
+      "col": 47,
+      "value": -251.40121459960938
+    },
+    {
+      "id": 2435,
+      "row": 0,
+      "col": 48,
+      "value": -419.07177734375
+    },
+    {
+      "id": 2435,
+      "row": 0,
+      "col": 49,
+      "value": -593.7315673828125
+    },
+    {
+      "id": 2435,
+      "row": 0,
+      "col": 50,
+      "value": -767.4818115234375
+    },
+    {
+      "id": 2435,
+      "row": 0,
+      "col": 51,
+      "value": -932.4236450195312
+    },
+    {
+      "id": 2435,
+      "row": 0,
+      "col": 52,
+      "value": -1080.658203125
+    }
+  ],
+  "raw_min": -230985.828125,
+  "raw_max": 25379.095703125,
+  "low": 0.0,
+  "high": 359.97662353515625,
+  "problems": []
+}

@@ -1,0 +1,2 @@
+Model,Partition,ValidationImages,TrainingImages,Threshold,BestEpoch,ValidPixels,ActualFirePixels,TP,FP,FN,TN,IoU,Dice,Precision,Recall,Accuracy
+UNetMoreDataV4,train_zarr_validation,300,6000,0.85,8,1205283,14599,7903,12925,6696,1177759,0.28713123092573756,0.4461568859909109,0.37944113693105436,0.5413384478388931,0.9837208356875522

@@ -1,0 +1,18 @@
+{
+  "seed": 43,
+  "flags": {
+    "storage": "gpu",
+    "precision": "bf16",
+    "channels_last": true,
+    "autotune": true
+  },
+  "code": {
+    "28_train_unet_v5b.py": "b670d5dd2b73bd35f9b76437e2ca54fa8d2029a1cabd08ee2e5947b7dd71c6bf",
+    "31_train_fast_v5.py": "ac477990b09c4e58c39dac4fa1b70d39a0984e488b81f3bb5084bd30143b937e",
+    "26_train_unet_v5_ablations.py": "00691cd246f7dd57a37336647b0f2a1337af1d70cc87f4d1eccf8fa2df57185f",
+    "30_fast_ndws.py": "8303c8b3eaf6e03265c2a0cd1981289a14d2388f96ec4275206df3f3521ab664",
+    "11_unet_model.py": "a5d5ee50958d84b6924a32e472d49a994e6514c5c2c3ae29fce75450a40fe43b",
+    "10_ndws_dataloader.py": "7cf0677df1661170be396417e0264a5d1c283bb8fef8fe749ff588766c57cc3e",
+    "33_v5c_review_v2.py": "6eedde7617e10bcc3f83a5006c5edaf72fcc56c693e4be6e851581f870574fcc"
+  }
+}

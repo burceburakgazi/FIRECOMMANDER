@@ -1,0 +1,2 @@
+MeanDelta,ImageLow,ImageMedian,ImageHigh,SeedLow,SeedHigh,SeedSD,PositiveSeeds,NegativeSeeds,N,Draws,Seeds,BothUpperBoundsNegative,Decision
+-0.001716522850336155,-0.006293359592635613,-0.001692636285504495,0.0034414883361305916,-0.010878438633230831,0.00744539293255852,0.007378739978084758,3,2,5,2000,42 43 44 45 46,False,insufficient_evidence_to_promote

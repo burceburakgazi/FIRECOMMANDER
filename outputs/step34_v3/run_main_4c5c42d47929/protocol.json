@@ -1,0 +1,279 @@
+{
+  "version": "step34-wind13-v3",
+  "baseline": {
+    "version": "step33-v1",
+    "action": "run",
+    "profile": "main",
+    "data": "36409d7a4e50998bddc07c72c46d133928d152a829ebe7bc02e69dc24a07a68d",
+    "flags": {
+      "storage": "gpu",
+      "precision": "bf16",
+      "channels_last": true,
+      "autotune": true
+    },
+    "inference": "FP32",
+    "torch": "2.12.0+cu130",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "criterion": {
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "min_delta_dice": 0.01,
+      "min_positive_pairs": 4,
+      "both_lower_bounds_above_zero": true,
+      "bootstrap_replicates": 2000,
+      "primary": "dev500",
+      "scope": "new paired runs only"
+    }
+  },
+  "criterion": {
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "min_delta_dice": 0.01,
+    "min_positive_pairs": 4,
+    "both_lower_bounds_above_zero": true,
+    "bootstrap_replicates": 2000,
+    "primary": "dev500",
+    "scope": "Step 33 V5b vs Step 34 V5d13"
+  },
+  "flags": {
+    "storage": "gpu",
+    "precision": "bf16",
+    "channels_last": true,
+    "autotune": true
+  },
+  "reference_pairs": {
+    "42": "20261220_052628_794521_42",
+    "43": "20261220_054856_559549_43",
+    "44": "20261220_055834_899641_44",
+    "45": "20261220_060808_879357_45",
+    "46": "20261220_061800_587723_46"
+  },
+  "channels": [
+    "PrevFireMask",
+    "NDVI",
+    "elevation",
+    "erc",
+    "pdsi",
+    "population",
+    "pr",
+    "sph",
+    "th_sin",
+    "th_cos",
+    "tmmn",
+    "tmmx",
+    "vs"
+  ],
+  "control": "wind13s-split-derangement-777-v1",
+  "control_seed": 777,
+  "orientation_assumption": "Unverified north-up grid, columns east, rows south, th clockwise FROM north.",
+  "wind": [
+    {
+      "key": "41057b149ddde3d1",
+      "low": 0.0,
+      "high": 360.0,
+      "missing": 78031,
+      "digest": "d7cfdb64e4e8266be07597823fc03bbe59cafc3da11b0d54dc789bf3f0c06dda",
+      "audit": {
+        "label": "V5 pool",
+        "settings": {
+          "unit": "",
+          "fills": [
+            -1.0
+          ],
+          "ambiguous": [],
+          "storage_fill": "nan",
+          "scale": "1",
+          "offset": "0",
+          "tolerance": 0.0001,
+          "max_unknown_fraction": 0.01
+        },
+        "total": 29900800,
+        "nonfinite": 0,
+        "declared_or_minus1": 0,
+        "near_boundary": 3,
+        "unknown": 78031,
+        "affected_images": 182,
+        "missing": 78031,
+        "unknown_fraction": 0.0026096626177226027,
+        "examples": [
+          {
+            "id": 5,
+            "row": 54,
+            "col": 39,
+            "value": -0.5047954320907593
+          },
+          {
+            "id": 5,
+            "row": 54,
+            "col": 40,
+            "value": -1.9176454544067383
+          },
+          {
+            "id": 5,
+            "row": 54,
+            "col": 41,
+            "value": -2.7699713706970215
+          },
+          {
+            "id": 5,
+            "row": 54,
+            "col": 42,
+            "value": -3.1044416427612305
+          },
+          {
+            "id": 5,
+            "row": 54,
+            "col": 43,
+            "value": -2.96372389793396
+          },
+          {
+            "id": 5,
+            "row": 54,
+            "col": 44,
+            "value": -2.390486478805542
+          },
+          {
+            "id": 5,
+            "row": 54,
+            "col": 45,
+            "value": -1.4273972511291504
+          },
+          {
+            "id": 5,
+            "row": 54,
+            "col": 46,
+            "value": -0.11712430417537689
+          },
+          {
+            "id": 5,
+            "row": 55,
+            "col": 38,
+            "value": -1.9926650524139404
+          },
+          {
+            "id": 5,
+            "row": 55,
+            "col": 39,
+            "value": -3.9722135066986084
+          }
+        ],
+        "raw_min": -505870.0625,
+        "raw_max": 37735.62890625,
+        "low": 0.0,
+        "high": 360.0,
+        "problems": []
+      }
+    },
+    {
+      "key": "81eaa75a7f9d3a69",
+      "low": 0.0,
+      "high": 359.97662353515625,
+      "missing": 6292,
+      "digest": "b63308a9ec7fcb41fb45281973acb3838542aa6656568f853a920294fe926ba7",
+      "audit": {
+        "label": "dev500",
+        "settings": {
+          "unit": "",
+          "fills": [
+            -1.0
+          ],
+          "ambiguous": [],
+          "storage_fill": "nan",
+          "scale": "1",
+          "offset": "0",
+          "tolerance": 0.0001,
+          "max_unknown_fraction": 0.01
+        },
+        "total": 2048000,
+        "nonfinite": 0,
+        "declared_or_minus1": 0,
+        "near_boundary": 0,
+        "unknown": 6292,
+        "affected_images": 12,
+        "missing": 6292,
+        "unknown_fraction": 0.003072265625,
+        "examples": [
+          {
+            "id": 1036,
+            "row": 5,
+            "col": 45,
+            "value": 627.67236328125
+          },
+          {
+            "id": 1036,
+            "row": 6,
+            "col": 36,
+            "value": 681.0364379882812
+          },
+          {
+            "id": 1036,
+            "row": 6,
+            "col": 43,
+            "value": 379.19403076171875
+          },
+          {
+            "id": 2435,
+            "row": 0,
+            "col": 46,
+            "value": -98.61875915527344
+          },
+          {
+            "id": 2435,
+            "row": 0,
+            "col": 47,
+            "value": -251.40121459960938
+          },
+          {
+            "id": 2435,
+            "row": 0,
+            "col": 48,
+            "value": -419.07177734375
+          },
+          {
+            "id": 2435,
+            "row": 0,
+            "col": 49,
+            "value": -593.7315673828125
+          },
+          {
+            "id": 2435,
+            "row": 0,
+            "col": 50,
+            "value": -767.4818115234375
+          },
+          {
+            "id": 2435,
+            "row": 0,
+            "col": 51,
+            "value": -932.4236450195312
+          },
+          {
+            "id": 2435,
+            "row": 0,
+            "col": 52,
+            "value": -1080.658203125
+          }
+        ],
+        "raw_min": -230985.828125,
+        "raw_max": 25379.095703125,
+        "low": 0.0,
+        "high": 359.97662353515625,
+        "problems": []
+      }
+    }
+  ],
+  "mapping_hash": "83a211239f2afbb8123f47a2c6db0e0512c4f009d5679cc313c81de5cd1b67b1",
+  "code": {
+    "34_v5d_wind_v3.py": "cf5fec73b5a0521d668b015265dced0bc0c6fb53624ec2b07b50d29d9346ca06"
+  }
+}

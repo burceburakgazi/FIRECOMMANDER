@@ -1,0 +1,11 @@
+dev500 is reused for model development. Prior inspection cannot be ruled out. No claim of a blinded or independent final test is made.
+New paired runs: epoch selection uses FP16 autocast and micro-Dice on stop500. Threshold selection and reported metrics use FP32 inference. V5b results and thresholds are reused unchanged from Step 33.
+Previous-no-fire average precision pools valid pixels where previous == 0. Missing older values are left blank, not imputed.
+Distance bins are exploratory. Delta = V5d13 minus V5b. Intervals are unadjusted paired t intervals over seeds, conditional on these images. Undefined values are excluded in pairs. Distance is a diagnostic only. V5d13 keeps the previous-fire mask unchanged.
+Only the overall dev500 Dice rule determines promotion in new runs. Failure to meet it does not establish equivalence or inferiority. Image intervals do not correct for event clusters.
+Reserved indices in split_plan.npz are excluded. Keep them untouched for one final confirmation.
+Multiple comparisons share dev500 and B. Intervals are exploratory, without family-wise correction.
+Control: real minus shuffled D13, one fixed derangement per split, both direction channels together, speed unchanged. This tests location-specific direction alignment, including its relations to other features, not causation.
+Sectors use real wind at the nearest observed previous fire pixel. Downwind cosine >=0.5, upwind <=-0.5. Centroid movement may reflect observation gaps, multiple fires, or extinguished areas. Unverified north-up grid, columns east, rows south, th clockwise FROM north.
+If D13 misses the rule, retain B. Investigate directional changes as exploratory diagnostics only.
+Source files differing across included pairs: none detected

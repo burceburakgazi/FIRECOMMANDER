@@ -1,0 +1,29 @@
+{
+  "version": "step33-v1",
+  "action": "existing",
+  "profile": "main",
+  "data": "36409d7a4e50998bddc07c72c46d133928d152a829ebe7bc02e69dc24a07a68d",
+  "flags": {
+    "protocol": "archived_loss_selected",
+    "prefer": "local",
+    "threshold": "as_saved"
+  },
+  "inference": "FP32",
+  "torch": "2.12.0+cu130",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "criterion": {
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "min_delta_dice": 0.01,
+    "min_positive_pairs": 4,
+    "both_lower_bounds_above_zero": true,
+    "bootstrap_replicates": 2000,
+    "primary": "dev500",
+    "scope": "new paired runs only"
+  }
+}

@@ -1,0 +1,2 @@
+Scope,TrainN,Used,Assumption,Excluded,MinFirePixels,MinShift,MinResultant,CosReal,NullMean,Delta,NullP025,NullP975,Permutations,MedianWindResultant,CosIfThIsTo
+train_only,6000,3528,"Unverified north-up grid, columns east, rows south, th clockwise FROM north.","{""small_or_unknown"": 2388, ""small_shift"": 84}",5,0.5,0.1,0.03144215608474207,0.005983453457373445,0.02545870262736863,-0.01361046201927305,0.025633671071777612,2000,0.984860573788908,-0.03144215608474207

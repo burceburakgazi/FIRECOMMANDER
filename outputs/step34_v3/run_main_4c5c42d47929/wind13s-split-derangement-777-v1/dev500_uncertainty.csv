@@ -1,0 +1,2 @@
+MeanDelta,ImageLow,ImageMedian,ImageHigh,SeedLow,SeedHigh,SeedSD,PositiveSeeds,NegativeSeeds,N,Draws,Seeds,BothUpperBoundsNegative,Contrast,Multiplicity,Decision
+-6.253886242835183e-05,-0.0051822564691034025,-0.0001032744939571173,0.004876864232924228,-0.008783357269846522,0.008658279544989819,0.007023493006186875,3,2,5,2000,42 43 44 45 46,False,v5d13 minus v5d13s,"Exploratory, unadjusted, shared dev500 and B across experiments",descriptive_only

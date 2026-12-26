@@ -1,0 +1,11 @@
+Model,Seed,Status,CountL1,MinChangedLabels,ChangedTables,NearThreshold,WithinMarginCapacity,ReplayDiceMinusSaved
+v5b,42,exact_counts,0,0,0,0,True,0.0
+v5d13,42,exact_counts,0,0,0,0,True,0.0
+v5b,43,exact_counts,0,0,0,0,True,0.0
+v5d13,43,exact_counts,0,0,0,0,True,0.0
+v5b,44,exact_counts,0,0,0,0,True,0.0
+v5d13,44,exact_counts,0,0,0,0,True,0.0
+v5b,45,exact_counts,0,0,0,0,True,0.0
+v5d13,45,exact_counts,0,0,0,0,True,0.0
+v5b,46,exact_counts,0,0,0,0,True,0.0
+v5d13,46,exact_counts,0,0,0,0,True,0.0

@@ -1,0 +1,18 @@
+{
+  "Images": 1877,
+  "Threshold": 0.37,
+  "Seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "Dice": 0.34234087667637375,
+  "DiceLow95": 0.3296637591122314,
+  "DiceHigh95": 0.35530590650983684,
+  "AveragePrecision": 0.30812786149227633,
+  "SeenImages": 424,
+  "UnseenImages": 1453,
+  "Note": "eval.zarr was used by earlier baselines and V1. Image bootstrap ignores fire-event clusters."
+}

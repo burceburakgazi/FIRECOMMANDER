@@ -1,0 +1,11 @@
+Variant,Seed,Checkpoint,SelectedEpoch,Threshold
+v5b,42,C:\Users\Bvrce\OneDrive\Masaüstü\firecommander\outputs\step33\run_main_454513a2c612\pairs\20261220_052628_794521_42\v5b\model.pth,29,0.16
+v5d13,42,C:\Users\Bvrce\OneDrive\Masaüstü\firecommander\outputs\step34_v3\run_main_4c5c42d47929\pairs\20261220_165934_130974_42\v5d13\model.pth,29,0.2
+v5b,43,C:\Users\Bvrce\OneDrive\Masaüstü\firecommander\outputs\step33\run_main_454513a2c612\pairs\20261220_054856_559549_43\v5b\model.pth,25,0.29
+v5d13,43,C:\Users\Bvrce\OneDrive\Masaüstü\firecommander\outputs\step34_v3\run_main_4c5c42d47929\pairs\20261220_170416_232237_43\v5d13\model.pth,28,0.18
+v5b,44,C:\Users\Bvrce\OneDrive\Masaüstü\firecommander\outputs\step33\run_main_454513a2c612\pairs\20261220_055834_899641_44\v5b\model.pth,23,0.31
+v5d13,44,C:\Users\Bvrce\OneDrive\Masaüstü\firecommander\outputs\step34_v3\run_main_4c5c42d47929\pairs\20261220_170852_210276_44\v5d13\model.pth,25,0.21
+v5b,45,C:\Users\Bvrce\OneDrive\Masaüstü\firecommander\outputs\step33\run_main_454513a2c612\pairs\20261220_060808_879357_45\v5b\model.pth,29,0.19
+v5d13,45,C:\Users\Bvrce\OneDrive\Masaüstü\firecommander\outputs\step34_v3\run_main_4c5c42d47929\pairs\20261220_171329_555664_45\v5d13\model.pth,27,0.22
+v5b,46,C:\Users\Bvrce\OneDrive\Masaüstü\firecommander\outputs\step33\run_main_454513a2c612\pairs\20261220_061800_587723_46\v5b\model.pth,22,0.21
+v5d13,46,C:\Users\Bvrce\OneDrive\Masaüstü\firecommander\outputs\step34_v3\run_main_4c5c42d47929\pairs\20261220_171806_788623_46\v5d13\model.pth,17,0.27

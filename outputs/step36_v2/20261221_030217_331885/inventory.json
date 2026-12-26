@@ -1,0 +1,200 @@
+{
+  "ArrayMetadata": {
+    "FireMask": {
+      "shape": [
+        14979,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "attrs": [
+        "_ARRAY_DIMENSIONS"
+      ]
+    },
+    "NDVI": {
+      "shape": [
+        14979,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "attrs": [
+        "_ARRAY_DIMENSIONS"
+      ]
+    },
+    "PrevFireMask": {
+      "shape": [
+        14979,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "attrs": [
+        "_ARRAY_DIMENSIONS"
+      ]
+    },
+    "elevation": {
+      "shape": [
+        14979,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "attrs": [
+        "_ARRAY_DIMENSIONS"
+      ]
+    },
+    "erc": {
+      "shape": [
+        14979,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "attrs": [
+        "_ARRAY_DIMENSIONS"
+      ]
+    },
+    "pdsi": {
+      "shape": [
+        14979,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "attrs": [
+        "_ARRAY_DIMENSIONS"
+      ]
+    },
+    "population": {
+      "shape": [
+        14979,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "attrs": [
+        "_ARRAY_DIMENSIONS"
+      ]
+    },
+    "pr": {
+      "shape": [
+        14979,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "attrs": [
+        "_ARRAY_DIMENSIONS"
+      ]
+    },
+    "sph": {
+      "shape": [
+        14979,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "attrs": [
+        "_ARRAY_DIMENSIONS"
+      ]
+    },
+    "th": {
+      "shape": [
+        14979,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "attrs": [
+        "_ARRAY_DIMENSIONS"
+      ]
+    },
+    "time": {
+      "shape": [
+        14979
+      ],
+      "dtype": "int64",
+      "attrs": [
+        "_ARRAY_DIMENSIONS"
+      ]
+    },
+    "tmmn": {
+      "shape": [
+        14979,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "attrs": [
+        "_ARRAY_DIMENSIONS"
+      ]
+    },
+    "tmmx": {
+      "shape": [
+        14979,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "attrs": [
+        "_ARRAY_DIMENSIONS"
+      ]
+    },
+    "vs": {
+      "shape": [
+        14979,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "attrs": [
+        "_ARRAY_DIMENSIONS"
+      ]
+    },
+    "x": {
+      "shape": [
+        64
+      ],
+      "dtype": "int64",
+      "attrs": [
+        "_ARRAY_DIMENSIONS"
+      ]
+    },
+    "y": {
+      "shape": [
+        64
+      ],
+      "dtype": "int64",
+      "attrs": [
+        "_ARRAY_DIMENSIONS"
+      ]
+    }
+  },
+  "RootAttributeNames": [],
+  "GroupNames": [],
+  "Version": "step36-v2",
+  "PlanSHA256": "d9a700addf166e2dd1abace9384c415428ae6151602d49fc0112e3075d17cc66",
+  "TotalImages": 14979,
+  "Pool": {
+    "OutsidePlan": 6679,
+    "ValidElevation": 6679,
+    "OutsideMatchingReserve": 1126,
+    "BeforeReserveFilter": 4100,
+    "AfterReserveFilter": 4042,
+    "AdditionalExcludedByReserve": 58,
+    "AfterPriorUseAndPriorMapFilter": 3810,
+    "DistinctCandidateMaps": 3527
+  },
+  "PilotReconstruction": "matched",
+  "Limitations": [
+    "Elevation matches are proxies. A shared map does not identify a fire event.",
+    "Shifted or partially overlapping maps can escape this check.",
+    "No spatial resolution or north-up orientation inferred from tile size.",
+    "Past runs are reconstructed for known scripts only. Preprocessing history and other experiments can differ.",
+    "Reserve elevation is used only for anonymous aggregate exclusions. No reserve target values read.",
+    "A gap can reflect fire size, prevalence, terrain or time. It cannot establish memorization.",
+    "The proposed sizes are dry runs. No new V6 split has been selected or saved."
+  ],
+  "Step35OptionalSource": "C:\\Users\\Bvrce\\OneDrive\\Masa\u00fcst\u00fc\\firecommander\\outputs\\step35_v2\\20261220_231232_345885\\paired_contrasts.csv"
+}

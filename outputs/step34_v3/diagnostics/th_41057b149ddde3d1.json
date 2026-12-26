@@ -1,0 +1,90 @@
+{
+  "label": "V5 pool",
+  "settings": {
+    "unit": "",
+    "fills": [
+      -1.0
+    ],
+    "ambiguous": [],
+    "storage_fill": "nan",
+    "scale": "1",
+    "offset": "0",
+    "tolerance": 0.0001,
+    "max_unknown_fraction": 0.01
+  },
+  "total": 29900800,
+  "nonfinite": 0,
+  "declared_or_minus1": 0,
+  "near_boundary": 3,
+  "unknown": 78031,
+  "affected_images": 182,
+  "missing": 78031,
+  "unknown_fraction": 0.0026096626177226027,
+  "examples": [
+    {
+      "id": 5,
+      "row": 54,
+      "col": 39,
+      "value": -0.5047954320907593
+    },
+    {
+      "id": 5,
+      "row": 54,
+      "col": 40,
+      "value": -1.9176454544067383
+    },
+    {
+      "id": 5,
+      "row": 54,
+      "col": 41,
+      "value": -2.7699713706970215
+    },
+    {
+      "id": 5,
+      "row": 54,
+      "col": 42,
+      "value": -3.1044416427612305
+    },
+    {
+      "id": 5,
+      "row": 54,
+      "col": 43,
+      "value": -2.96372389793396
+    },
+    {
+      "id": 5,
+      "row": 54,
+      "col": 44,
+      "value": -2.390486478805542
+    },
+    {
+      "id": 5,
+      "row": 54,
+      "col": 45,
+      "value": -1.4273972511291504
+    },
+    {
+      "id": 5,
+      "row": 54,
+      "col": 46,
+      "value": -0.11712430417537689
+    },
+    {
+      "id": 5,
+      "row": 55,
+      "col": 38,
+      "value": -1.9926650524139404
+    },
+    {
+      "id": 5,
+      "row": 55,
+      "col": 39,
+      "value": -3.9722135066986084
+    }
+  ],
+  "raw_min": -505870.0625,
+  "raw_max": 37735.62890625,
+  "low": 0.0,
+  "high": 360.0,
+  "problems": []
+}

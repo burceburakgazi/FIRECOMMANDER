@@ -1,0 +1,13 @@
+{
+  "seed": 46,
+  "flags": {
+    "storage": "gpu",
+    "precision": "bf16",
+    "channels_last": true,
+    "autotune": true
+  },
+  "code": {
+    "34_v5d_wind_v3.py": "cf5fec73b5a0521d668b015265dced0bc0c6fb53624ec2b07b50d29d9346ca06"
+  },
+  "baseline": "C:\\Users\\Bvrce\\OneDrive\\Masa\u00fcst\u00fc\\firecommander\\outputs\\step33\\run_main_454513a2c612\\pairs\\20261220_061800_587723_46\\v5b"
+}

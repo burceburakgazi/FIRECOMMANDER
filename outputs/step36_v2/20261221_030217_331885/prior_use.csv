@@ -1,0 +1,8 @@
+Group,Images,MLTrainReconstructed,MLValidationReconstructed,PriorUNetIDs,PriorUnion
+train,6000,233,40,6000,6000
+historical,300,10,2,300,300
+stop,500,13,3,0,16
+threshold,500,27,6,0,33
+dev500,500,24,5,0,29
+reserve,500,18,5,0,23
+outside_plan,6679,275,59,0,334
