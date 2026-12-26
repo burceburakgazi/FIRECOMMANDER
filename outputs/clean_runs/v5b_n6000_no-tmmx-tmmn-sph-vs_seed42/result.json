@@ -1,0 +1,25 @@
+{
+  "Name": "v5b_n6000_no-tmmx-tmmn-sph-vs",
+  "Seed": 42,
+  "Augment": false,
+  "Dropped": [
+    "tmmx",
+    "tmmn",
+    "sph",
+    "vs"
+  ],
+  "TrainImages": 6000,
+  "BestEpoch": 14,
+  "Threshold": 0.48,
+  "Dice": 0.42978593468758036,
+  "IoU": 0.2737116831277826,
+  "Precision": 0.3769167888149735,
+  "Recall": 0.49990653506804245,
+  "TP": 26743,
+  "FP": 44209,
+  "FN": 26753,
+  "TN": 5950297,
+  "AP": 0.3872709228432324,
+  "Seconds": 325,
+  "PersistenceDice": 0.293709304202766
+}
