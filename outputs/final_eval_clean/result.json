@@ -1,0 +1,103 @@
+{
+  "Models": [
+    "v5b_n6000_seed42",
+    "v5b_n6000_seed43",
+    "v5b_n6000_seed44",
+    "v5b_n6000_seed45",
+    "v5b_n6000_seed46"
+  ],
+  "Threshold": 0.45,
+  "Tiles": 1877,
+  "TilesWithFire": 1673,
+  "ValidPixels": 7500385,
+  "FirePixels": 102594,
+  "Pixel": {
+    "U-Net ensemble": {
+      "Dice": 0.36373142131600567,
+      "IoU": 0.22229322621873288,
+      "Precision": 0.3717897822701316,
+      "Recall": 0.3560149716357682,
+      "TP": 36525,
+      "FP": 61716,
+      "FN": 66069,
+      "TN": 7336075,
+      "AP": 0.3207312093924019,
+      "Dice95": [
+        0.3515743352939875,
+        0.37557083712568556
+      ]
+    },
+    "persistence": {
+      "Dice": 0.21746315699804072,
+      "IoU": 0.12199644447842792,
+      "Precision": 0.2605216965342695,
+      "Recall": 0.18661910053219485,
+      "TP": 19146,
+      "FP": 54345,
+      "FN": 83448,
+      "TN": 7343446
+    }
+  },
+  "Allocation": [
+    {
+      "Crews": 3,
+      "Strategy": "U-Net prediction",
+      "OfOracle": 0.7478743815228504
+    },
+    {
+      "Crews": 3,
+      "Strategy": "persistence (today's fire)",
+      "OfOracle": 0.6197875154274309
+    },
+    {
+      "Crews": 3,
+      "Strategy": "today's fire + 2 px margin",
+      "OfOracle": 0.6376866470755774
+    },
+    {
+      "Crews": 3,
+      "Strategy": "random zones",
+      "OfOracle": 0.21235624063038858
+    },
+    {
+      "Crews": 5,
+      "Strategy": "U-Net prediction",
+      "OfOracle": 0.7829470517135516
+    },
+    {
+      "Crews": 5,
+      "Strategy": "persistence (today's fire)",
+      "OfOracle": 0.6289907344488505
+    },
+    {
+      "Crews": 5,
+      "Strategy": "today's fire + 2 px margin",
+      "OfOracle": 0.6557912004562639
+    },
+    {
+      "Crews": 5,
+      "Strategy": "random zones",
+      "OfOracle": 0.26929504199358445
+    },
+    {
+      "Crews": 10,
+      "Strategy": "U-Net prediction",
+      "OfOracle": 0.8561665135574679
+    },
+    {
+      "Crews": 10,
+      "Strategy": "persistence (today's fire)",
+      "OfOracle": 0.6421094660438422
+    },
+    {
+      "Crews": 10,
+      "Strategy": "today's fire + 2 px margin",
+      "OfOracle": 0.6952564281517501
+    },
+    {
+      "Crews": 10,
+      "Strategy": "random zones",
+      "OfOracle": 0.4162920089982763
+    }
+  ]
+}

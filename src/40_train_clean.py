@@ -135,7 +135,7 @@ def main():
     dropped = [final.data.INPUT_CHANNELS.index(c) for c in args.drop]
 
     run = RUNS / f"{name}_seed{args.seed}"
-    if (run / "result.json").exists():
+    if (run / "model.pth").exists():  # results are tracked in git, weights are not
         raise SystemExit(f"Already finished: {run}")
     run.mkdir(parents=True, exist_ok=True)
 

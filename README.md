@@ -1,0 +1,154 @@
+# FIRECOMMANDER
+
+Ertesi gün orman yangını yayılımını tahmin eden ve bu tahmine göre söndürme ekiplerini dağıtan bir karar destek prototipi (mezuniyet projesi).
+
+```
+Uydu ve hava verisi (gün t)  →  U-Net tahmini (gün t+1)  →  bölge riski  →  ekip dağıtımı  →  dashboard
+```
+
+## Sonuçlar
+
+### Ayrı test kümesi (`eval.zarr`, 1877 karo)
+
+Temiz ayrımla eğitilen 5 modelin ortalaması, eşiği ve kalibrasyonu dondurulduktan sonra bu kümede **bir kez** ölçülmüştür. Projenin rapor edilecek asıl sonucu budur.
+
+| Yöntem | Dice | Precision | Recall |
+|---|---|---|---|
+| **U-Net ortalaması** | **%36,4** (%95 güven aralığı 35,2–37,6) | %37,2 | %35,6 |
+| Bugünkü yangını kopyalamak (persistence) | %21,7 | %26,1 | %18,7 |
+
+Ekip dağıtımı (ertesi gün yangın olan 1673 karo, gerçek yangın bilinseydi yapılacak dağıtıma oran):
+
+| Yöntem | 3 ekip | 5 ekip | 10 ekip |
+|---|---|---|---|
+| **U-Net tahmini** | **%74,8** | **%78,3** | **%85,6** |
+| Bugünkü yangın + 2 km çevresi | %63,8 | %65,6 | %69,5 |
+| Bugünkü yangın | %62,0 | %62,9 | %64,2 |
+| Rastgele bölgeler | %21,2 | %26,9 | %41,6 |
+
+`eval.zarr` daha önce eski modeller ve temel yöntemler için de kullanılmıştır, yani hiç görülmemiş bir küme değildir. Yeni modellerde bu kümeye bakılarak hiçbir seçim yapılmamıştır.
+
+Aşağıdaki sayılar **temiz geliştirme kümesinde** (1512 karo) ölçülmüştür. Model deneyleri bu kümede karşılaştırıldığı için değerler test kümesinden yüksektir.
+
+### Yangın tahmini (piksel Dice)
+
+| Yöntem | Dice |
+|---|---|
+| 5 U-Net modelinin ortalaması | **%44,0** |
+| Tek U-Net (5 seed ortalaması ± std) | %43,5 ± 0,36 |
+| Bugünkü yangını kopyalamak (persistence) | %29,4 |
+
+### Ekip dağıtımı
+
+Gerçek ertesi gün yangını bilinseydi yapılacak dağıtıma oran (ertesi gün yangın olan 1318 karo):
+
+| Yöntem | 3 ekip | 5 ekip | 10 ekip |
+|---|---|---|---|
+| **U-Net tahmini** | **%79,9** | **%83,6** | **%90,8** |
+| Bugünkü yangın + 2 km çevresi | %69,8 | %73,5 | %78,2 |
+| Bugünkü yangın | %68,2 | %69,7 | %71,5 |
+| Rastgele bölgeler | %19,6 | %25,3 | %40,2 |
+
+## Veri
+
+[Next Day Wildfire Spread](https://arxiv.org/abs/2112.02447) (NDWS, Huot vd.): 64×64 km'lik karolar, piksel başına 1 km². Modelin 12 girdisi: bugünkü yangın maskesi, NDVI, yükseklik, ERC, PDSI, nüfus, yağış, özgül nem, rüzgâr yönü ve hızı, en düşük ve en yüksek sıcaklık.
+
+Ham veri depoda yoktur. Zarr biçimindeki `train.zarr` (14979 karo) ve `eval.zarr` (1877 karo) dosyaları `data/raw/ndws/` altına konmalıdır.
+
+## Kurulum
+
+Python 3.11 ve CUDA destekli bir GPU gerekir (eğitim için zorunlu; RTX 4060 Laptop ile denendi). Komutlar proje klasöründe, PowerShell'de çalıştırılır.
+
+```powershell
+python -m venv .venv
+```
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install torch==2.12.0 --index-url https://download.pytorch.org/whl/cu130
+```
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+## Çalıştırma
+
+Model ağırlıkları (`.pth`) depoda yoktur, önce eğitilmeleri gerekir. Temiz veri ayrımı (`outputs/clean_split/split_v1.npz`) depoda hazırdır.
+
+**1. Referans modelleri eğit** (5 seed, seed başına yaklaşık 5 dakika):
+
+```powershell
+foreach ($seed in 42..46) { .\.venv\Scripts\python.exe src\40_train_clean.py --seed $seed }
+```
+
+**2. Model ortalamasını ölç:**
+
+```powershell
+.\.venv\Scripts\python.exe src\42_ensemble_clean.py
+```
+
+**3. Ekip dağıtımını hesapla:**
+
+```powershell
+.\.venv\Scripts\python.exe src\41_allocation.py
+```
+
+**4. Dashboard'u aç** (yalnızca bu bilgisayardan erişilir, `http://localhost:8501`):
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run src\43_dashboard.py
+```
+
+Dashboard'da üç sekme vardır: **Operasyon** (risk haritası, ekip yerleşimi, gerçek sonuçla karşılaştırma), **Veri katmanları** (12 girdinin haritaları) ve **Model başarısı** (karşılaştırma grafikleri, deneyler, eğitim eğrileri).
+
+## Yöntem
+
+### Temiz veri ayrımı
+
+NDWS eğitim kümesinde aynı güne ait kaydırılmış (örtüşen) karolar ve ardışık günler bulunur. Karoları rastgele bölmek, test etiketlerinin bir kısmını eğitime sızdırır. İlk geliştirme kümesinde karoların %39,8'inin aynı tarihli bir komşusu eğitimdeydi ve bu karolarda skor belirgin biçimde yüksekti (%51,7'ye karşı %40,2).
+
+`src/39_clean_split.py` birbiriyle bağlantılı karoları gruplar ve her grubu tek bir kümeye koyar. Yeni ayrımda aynı tarihli eşi eğitimde olan geliştirme karosu yoktur.
+
+### Model
+
+32-64-128-256 kanallı U-Net; BCE + Dice kaybı (yangın pikseli ağırlığı 3), AdamW, OneCycleLR, EMA. Karar eşiği ayrı bir küme üzerinde seçilir.
+
+### Ekip dağıtımı
+
+Her karo 4×4 = 16 bölgeye ayrılır. Model skorları gerçek yangın sıklığına kalibre edilir (isotonic regression) ve bölge başına beklenen yangın alanı hesaplanır. Ekipler en yüksek marjinal faydaya göre yerleştirilir: bölge başına en fazla 3 ekip, faydalar 0,50 / 0,25 / 0,10. Bu yapıda açgözlü (greedy) çözüm en iyi çözümdür; CP-SAT ile 100 karoda doğrulanır.
+
+## Denenen ve işe yaramayanlar
+
+Tek seed (42). Referans ortalaması %43,5 ± 0,36.
+
+| Deney | Dice |
+|---|---|
+| Tüm eğitim verisi (6000 yerine 12447 karo) | %43,5 |
+| Güçlü weight decay (0,1) | %43,1 |
+| Ek girdiler (yangına uzaklık, eğim, rüzgâr bileşenleri) | %43,1 |
+| Artık bağlantılı + dikkat kapılı U-Net | %43,1 |
+| 4 hava kanalını çıkarmak | %43,0 |
+| Yangın pikseli ağırlığı 1 | %42,9 |
+| Çevirme ile veri artırma | %41,8 |
+| 11 farklı modelin ortalaması | %43,9 |
+
+## Sınırlar
+
+- **Geliştirme ve test farkı:** Dice geliştirme kümesinde %44,0, `eval.zarr`'da %36,4'tür. Persistence da %29,4'ten %21,7'ye düştüğü için test kümesi genel olarak daha zor görünmektedir, ancak farkın nedeni tam olarak açıklanamamıştır.
+- **Önceki eğitim:** eski (sızıntılı) ayrımla eğitilen 5 modelin ortalaması `eval.zarr` üzerinde %34,2 Dice vermişti. Kayıtlar `outputs/final_eval/` altındadır.
+- **Ekip faydaları** varsayımdır, ölçülmüş bir söndürme etkisi değildir. Ulaşım süresi, arazi ve ekip tipi modellenmez.
+- **Coğrafya:** NDWS yalnızca ABD verisidir. Model başka bölgelere (ör. Muğla) doğrulanmadan uygulanamaz.
+- **Zaman:** tahmin yalnızca bir gün sonrası içindir.
+
+## Depo yapısı
+
+| Dosyalar (`src/`) | İçerik |
+|---|---|
+| `01`–`07` | İlk çalışma: Muğla 2021 FIRMS verisi ve ekip dağıtımı |
+| `08`–`18` | NDWS incelemesi, veri yükleyici, ilk U-Net ve temel yöntemler |
+| `19`–`36` | U-Net sürümleri (V1–V5), hata analizi ve veri ayrımı denetimi |
+| `37` | Eski modellerin `eval.zarr` değerlendirmesi (depoda olmayan ağırlıkları gerektirir) |
+| `38`–`39` | Sızıntı teşhisi ve temiz veri ayrımı |
+| `40`, `42`, `44` | Eğitim, model ortalaması, alternatif mimari |
+| `41`, `43` | Ekip dağıtımı ve dashboard |
+| `45` | Temiz modellerin `eval.zarr` üzerinde tek seferlik ölçümü (`outputs/final_eval_clean/`) |
