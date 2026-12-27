@@ -119,6 +119,20 @@ NDWS eğitim kümesinde aynı güne ait kaydırılmış (örtüşen) karolar ve 
 
 Her karo 4×4 = 16 bölgeye ayrılır. Model skorları gerçek yangın sıklığına kalibre edilir (isotonic regression) ve bölge başına beklenen yangın alanı hesaplanır. Ekipler en yüksek marjinal faydaya göre yerleştirilir: bölge başına en fazla 3 ekip, faydalar 0,50 / 0,25 / 0,10. Bu yapıda açgözlü (greedy) çözüm en iyi çözümdür; CP-SAT ile 100 karoda doğrulanır.
 
+### Ekip faydaları ne kadar önemli?
+
+0,50 / 0,25 / 0,10 değerleri varsayımdır. `src/47_benefit_sensitivity.py` karşılaştırmayı başka değerlerle tekrarlar (geliştirme kümesi; sonuçlar `outputs/allocation/sensitivity/`). Altı adlandırılmış senaryo "azalma yok"tan (1/1/1) "çok güçlü azalma"ya (0,80 / 0,08 / 0,01) uzanır; ayrıca rastgele 500 fayda üçlüsü denenmiştir. Sayılar, gerçek yangını bilen dağıtımın yüzdesidir.
+
+| Ekip | U-Net (altı senaryo) | U-Net'in "bugün + 2 piksel" kuralına üstünlüğü (500 rastgele üçlü, puan) |
+|---|---|---|
+| 3 | %73,1 – %86,6 | +6,1 – +12,8 |
+| 5 | %78,1 – %91,3 | +8,7 – +13,3 |
+| 10 | %88,6 – %95,1 | +11,7 – +13,6 |
+
+- **Sıralama değişmiyor:** denenen her değerde U-Net tahminiyle dağıtım, bugünkü yangına göre dağıtımdan iyidir.
+- **Mutlak skor değişiyor:** tek bir yüzde verirken hangi faydaların varsayıldığı belirtilmelidir.
+- **Yanlış varsayımın bedeli:** plan 0,50 / 0,25 / 0,10 ile yapılıp gerçekte faydalar hiç azalmıyorsa, doğru değerlerle yapılan plana göre kayıp 3 / 5 / 10 ekipte 10,6 / 9,1 / 6,7 puandır. Bu, denenen senaryoların en kötüsüdür; faydaların gerçek değerini ölçmek bu yüzden önemlidir.
+
 ### Nüfusa duyarlı dağıtım
 
 İsteğe bağlı ayar: yanan bir pikselin değeri `1 + güç × log10(1 + kişi/km²)` sayılır (`src/46_population.py`). Geliştirme kümesinde, güç = 1 ile:
@@ -170,4 +184,5 @@ Tek seed (42). Referans ortalaması %43,5 ± 0,36.
 | `40`, `42`, `44` | Eğitim, model ortalaması, alternatif mimari |
 | `41`, `43` | Ekip dağıtımı ve dashboard |
 | `46` | Nüfusa duyarlı ekip dağıtımı |
+| `47` | Ekip faydası varsayımlarına duyarlılık testi |
 | `45` | Temiz modellerin `eval.zarr` üzerinde tek seferlik ölçümü (`outputs/final_eval_clean/`) |

@@ -1,0 +1,259 @@
+{
+  "tiles": 1318,
+  "scenarios": [
+    {
+      "Crews": 3,
+      "Scenario": "reference 0.50/0.25/0.10",
+      "U-Net": 0.7994992852511776,
+      "today+2px": 0.6976963996969153,
+      "today": 0.6817141473398064,
+      "GainOverMargin95": [
+        0.084,
+        0.1193
+      ],
+      "ReferencePlan": 0.7994992852511776,
+      "CrewsSameAsReference": 1.0
+    },
+    {
+      "Crews": 3,
+      "Scenario": "no diminishing 1/1/1",
+      "U-Net": 0.7305076512023317,
+      "today+2px": 0.6607966966237552,
+      "today": 0.6755728281110841,
+      "GainOverMargin95": [
+        0.0433,
+        0.0971
+      ],
+      "ReferencePlan": 0.6245783067497909,
+      "CrewsSameAsReference": 0.4666160849772382
+    },
+    {
+      "Crews": 3,
+      "Scenario": "weak diminishing 0.50/0.40/0.30",
+      "U-Net": 0.7407856030455097,
+      "today+2px": 0.6662705240509719,
+      "today": 0.6731137789067116,
+      "GainOverMargin95": [
+        0.057,
+        0.0919
+      ],
+      "ReferencePlan": 0.7206280384084209,
+      "CrewsSameAsReference": 0.7458270106221547
+    },
+    {
+      "Crews": 3,
+      "Scenario": "halving 0.50/0.25/0.125",
+      "U-Net": 0.7965504315611658,
+      "today+2px": 0.695692177375777,
+      "today": 0.6812629918653276,
+      "GainOverMargin95": [
+        0.0832,
+        0.1182
+      ],
+      "ReferencePlan": 0.7972417083298851,
+      "CrewsSameAsReference": 0.9979767324228629
+    },
+    {
+      "Crews": 3,
+      "Scenario": "strong diminishing 0.70/0.15/0.05",
+      "U-Net": 0.8504709925703876,
+      "today+2px": 0.7277226810488069,
+      "today": 0.6971811086983896,
+      "GainOverMargin95": [
+        0.1046,
+        0.1411
+      ],
+      "ReferencePlan": 0.8147925759162624,
+      "CrewsSameAsReference": 0.887202832574608
+    },
+    {
+      "Crews": 3,
+      "Scenario": "very strong 0.80/0.08/0.01",
+      "U-Net": 0.8663603161905367,
+      "today+2px": 0.7427500374211071,
+      "today": 0.700883083301852,
+      "GainOverMargin95": [
+        0.1056,
+        0.1412
+      ],
+      "ReferencePlan": 0.8044860916847284,
+      "CrewsSameAsReference": 0.8674759736975215
+    },
+    {
+      "Crews": 5,
+      "Scenario": "reference 0.50/0.25/0.10",
+      "U-Net": 0.8359802698512669,
+      "today+2px": 0.7354022334189235,
+      "today": 0.6974301753791,
+      "GainOverMargin95": [
+        0.0867,
+        0.115
+      ],
+      "ReferencePlan": 0.8359802698512669,
+      "CrewsSameAsReference": 1.0
+    },
+    {
+      "Crews": 5,
+      "Scenario": "no diminishing 1/1/1",
+      "U-Net": 0.7807097632137824,
+      "today+2px": 0.694470357064883,
+      "today": 0.6833654208760892,
+      "GainOverMargin95": [
+        0.0674,
+        0.104
+      ],
+      "ReferencePlan": 0.6902824365361332,
+      "CrewsSameAsReference": 0.7312594840667679
+    },
+    {
+      "Crews": 5,
+      "Scenario": "weak diminishing 0.50/0.40/0.30",
+      "U-Net": 0.7946269383429717,
+      "today+2px": 0.6999730296745184,
+      "today": 0.6850963890791661,
+      "GainOverMargin95": [
+        0.0786,
+        0.1097
+      ],
+      "ReferencePlan": 0.7583960055277232,
+      "CrewsSameAsReference": 0.8270106221547799
+    },
+    {
+      "Crews": 5,
+      "Scenario": "halving 0.50/0.25/0.125",
+      "U-Net": 0.8316354269387817,
+      "today+2px": 0.732022002167221,
+      "today": 0.6960716307775374,
+      "GainOverMargin95": [
+        0.0852,
+        0.1144
+      ],
+      "ReferencePlan": 0.8306942981091184,
+      "CrewsSameAsReference": 0.9863429438543247
+    },
+    {
+      "Crews": 5,
+      "Scenario": "strong diminishing 0.70/0.15/0.05",
+      "U-Net": 0.8855383308558081,
+      "today+2px": 0.7693688859274443,
+      "today": 0.7110196680328027,
+      "GainOverMargin95": [
+        0.1011,
+        0.1319
+      ],
+      "ReferencePlan": 0.8569397624373255,
+      "CrewsSameAsReference": 0.8230652503793626
+    },
+    {
+      "Crews": 5,
+      "Scenario": "very strong 0.80/0.08/0.01",
+      "U-Net": 0.913337790681011,
+      "today+2px": 0.7828562984624968,
+      "today": 0.7170415083063127,
+      "GainOverMargin95": [
+        0.115,
+        0.1472
+      ],
+      "ReferencePlan": 0.8509545787501037,
+      "CrewsSameAsReference": 0.7701062215477997
+    },
+    {
+      "Crews": 10,
+      "Scenario": "reference 0.50/0.25/0.10",
+      "U-Net": 0.907772312558144,
+      "today+2px": 0.78176242702287,
+      "today": 0.715332929760227,
+      "GainOverMargin95": [
+        0.1105,
+        0.1425
+      ],
+      "ReferencePlan": 0.907772312558144,
+      "CrewsSameAsReference": 1.0
+    },
+    {
+      "Crews": 10,
+      "Scenario": "no diminishing 1/1/1",
+      "U-Net": 0.8863527442579094,
+      "today+2px": 0.7583136029069892,
+      "today": 0.7020407579344926,
+      "GainOverMargin95": [
+        0.1111,
+        0.1457
+      ],
+      "ReferencePlan": 0.8193002911281035,
+      "CrewsSameAsReference": 0.858649468892261
+    },
+    {
+      "Crews": 10,
+      "Scenario": "weak diminishing 0.50/0.40/0.30",
+      "U-Net": 0.8885679311967338,
+      "today+2px": 0.7648189881165068,
+      "today": 0.7036450023172633,
+      "GainOverMargin95": [
+        0.1075,
+        0.1405
+      ],
+      "ReferencePlan": 0.859197059375011,
+      "CrewsSameAsReference": 0.8988619119878604
+    },
+    {
+      "Crews": 10,
+      "Scenario": "halving 0.50/0.25/0.125",
+      "U-Net": 0.902266026103631,
+      "today+2px": 0.7794181323326255,
+      "today": 0.7138733346490207,
+      "GainOverMargin95": [
+        0.1075,
+        0.1394
+      ],
+      "ReferencePlan": 0.9015973819784208,
+      "CrewsSameAsReference": 0.9706373292867981
+    },
+    {
+      "Crews": 10,
+      "Scenario": "strong diminishing 0.70/0.15/0.05",
+      "U-Net": 0.9330534285242814,
+      "today+2px": 0.8023676799555882,
+      "today": 0.7264294761182987,
+      "GainOverMargin95": [
+        0.1149,
+        0.148
+      ],
+      "ReferencePlan": 0.9220248002071966,
+      "CrewsSameAsReference": 0.9062974203338392
+    },
+    {
+      "Crews": 10,
+      "Scenario": "very strong 0.80/0.08/0.01",
+      "U-Net": 0.9509499476017269,
+      "today+2px": 0.8159341724339036,
+      "today": 0.7347017496289928,
+      "GainOverMargin95": [
+        0.1186,
+        0.1527
+      ],
+      "ReferencePlan": 0.9258733099067111,
+      "CrewsSameAsReference": 0.7682094081942337
+    }
+  ],
+  "random": {
+    "3": {
+      "Triples": 500,
+      "MinGain": 0.060804099900159524,
+      "MedianGain": 0.08414520493454511,
+      "MaxGain": 0.1283528378268087
+    },
+    "5": {
+      "Triples": 500,
+      "MinGain": 0.0865301257767812,
+      "MedianGain": 0.10036544363619707,
+      "MaxGain": 0.1325055342224817
+    },
+    "10": {
+      "Triples": 500,
+      "MinGain": 0.11722107995524818,
+      "MedianGain": 0.12415098383996219,
+      "MaxGain": 0.13642569937143026
+    }
+  }
+}
