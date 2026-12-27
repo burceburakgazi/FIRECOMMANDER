@@ -145,6 +145,20 @@ Her karo 4×4 = 16 bölgeye ayrılır. Model skorları gerçek yangın sıklığ
 
 Etki yalnızca ekip az olduğunda anlamlıdır: yanan piksellerin yalnızca %16'sında kayıtlı nüfus vardır. Nüfus ağırlıklı skorda (alan × değer) bu kural, yalnızca alana göre dağıtımı **geçmemektedir** (10 ekipte %90,2'ye karşı %90,4); kazanç yalnızca kapsanan nüfustadır. Ağırlık bir politika tercihidir, ölçülmüş bir zarar modeli değildir. Altyapı verisi yoktur.
 
+### Modellerin ayrışması belirsizlik gösteriyor mu?
+
+`src/48_uncertainty.py`, 5 modelin birbirinden ayrıştığı yerlerde hatanın da büyüyüp büyümediğini ölçer. Ayrışma ve hata, tahmin edilen olasılıkla birlikte arttığı için karşılaştırma her zaman benzer tahminli gruplar içinde yapılır (geliştirme kümesi; `outputs/allocation/uncertainty/`).
+
+| Düzey | Çok ayrışan yarı | Az ayrışan yarı | Sonuç |
+|---|---|---|---|
+| Piksel (karesel hata) | 0,0064 | 0,0066 | ilişki yok |
+| Bölge (alan hatası, km²) | 1,83 | 1,62 | zayıf ilişki |
+| Karo (ekip dağıtımında kaçan fayda) | %14,5 | %8,5 | belirgin ilişki |
+
+Bu yüzden piksel düzeyinde bir belirsizlik haritası **eklenmemiştir**: olasılığın kendisinden fazlasını söylemezdi. Geniş olasılık gruplarıyla yapılan ilk ölçüm ilişki varmış gibi görünüyordu; gruplar daraltılınca kayboldu. Modellerin ekipleri farklı yerleştirmesi ise, benzer yangın büyüklüğündeki karolar içinde bile, dağıtımın daha kötü sonuç vereceğinin işaretidir.
+
+Dashboard'daki **Model uyumu** kartı bunu gösterir: 5 modelin her biri ekipleri tek başına yerleştirseydi, ortalama planla aynı yere gidecek ekiplerin payı. 10 ekip ve nüfus önceliği 0 iken uyum %94'ün altındaysa (geliştirme karolarının alt üçte biri) uyarı gösterilir; eşik başka ayarlar için ölçülmediğinden onlarda uyarı yoktur. Uyum bir doğruluk yüzdesi değildir: modeller birlikte de yanılabilir.
+
 ## Denenen ve işe yaramayanlar
 
 Tek seed (42). Referans ortalaması %43,5 ± 0,36.
@@ -185,4 +199,5 @@ Tek seed (42). Referans ortalaması %43,5 ± 0,36.
 | `41`, `43` | Ekip dağıtımı ve dashboard |
 | `46` | Nüfusa duyarlı ekip dağıtımı |
 | `47` | Ekip faydası varsayımlarına duyarlılık testi |
+| `48` | Model ayrışması ile hata ilişkisi |
 | `45` | Temiz modellerin `eval.zarr` üzerinde tek seferlik ölçümü (`outputs/final_eval_clean/`) |

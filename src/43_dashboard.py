@@ -22,6 +22,8 @@ population = importlib.import_module("46_population")
 
 NAME, SEEDS = "v5b_n6000", final.SEEDS
 RESULTS = alloc.OUT / f"{NAME}_seeds{'-'.join(map(str, SEEDS))}"
+# Lower third of model agreement on the development tiles (Step 48, 10 crews).
+LOW_AGREEMENT = 0.94
 ZONE_NAMES = [f"{row}{col}" for row in "ABCD" for col in range(1, 5)]
 BLUE, RED, YELLOW, ORANGE, INK, GRID = "#2a78d6", "#e34948", "#eda100", "#eb6834", "#0b0b0b", "#eeede9"
 ORANGES = [[0, "#fde3c4"], [0.35, "#f6a04d"], [0.7, "#d9590b"], [1, "#7a2b00"]]
@@ -71,9 +73,16 @@ def load_tile(tile):
     models, device = load_models()
     x, truth, valid = final.load("train", np.array([tile]))
     probability = np.interp(alloc.predict(models, x, device)[0], *load_index()[2])
+    members = np.stack([np.interp(alloc.predict([m], x, device)[0], *load_index()[2]) for m in models])
     group = zarr.open_group(str(final.NDWS / "train.zarr"), mode="r")
     raw = {key: np.asarray(group[key][tile], dtype=float) for key in LAYERS}
-    return raw, probability, truth[0], valid[0]
+    return raw, probability, members, truth[0], valid[0]
+
+
+def model_agreement(members, value, crews, total):
+    """Mean share of the crews that each model alone would place like the average."""
+    own = alloc.allocate(alloc.zone_sum(members * value), total)
+    return float(np.minimum(own, crews).sum(1).mean() / max(crews.sum(), 1))
 
 
 @st.cache_data(show_spinner="Açıklama hesaplanıyor...")
@@ -192,7 +201,9 @@ def zone_bars(risk, crews, actual=None):
         figure.add_trace(go.Bar(y=names, x=actual[order], orientation="h", name="Gerçek",
                                 marker_color=BLUE, hovertemplate="%{y}: gerçek %{x:.0f} km²<extra></extra>"))
     figure.update_yaxes(autorange="reversed")
-    figure.update_xaxes(title="Yangın alanı (km²)", gridcolor=GRID)
+    # Head room so the crew label of the longest bar is not cut off.
+    longest = max(float(risk[order].max()), float(actual[order].max()) if actual is not None else 0, 1)
+    figure.update_xaxes(title="Yangın alanı (km²)", gridcolor=GRID, range=[0, longest * 1.25])
     figure.update_layout(height=340, margin=dict(l=0, r=50, t=10, b=0), plot_bgcolor="white",
                          barcornerradius=4, legend=dict(orientation="h", y=1.1),
                          showlegend=actual is not None)
@@ -252,7 +263,7 @@ def scenario_picker(tiles, size):
     return tile, total, strength, reveal
 
 
-def operation_tab(tile, raw, probability, truth, valid, total, strength, reveal):
+def operation_tab(tile, raw, probability, members, truth, valid, total, strength, reveal):
     risk = alloc.zone_sum(probability[None])
     value = population.value_map(raw["population"], strength)
     priority = alloc.zone_sum((probability * value)[None])
@@ -262,12 +273,21 @@ def operation_tab(tile, raw, probability, truth, valid, total, strength, reveal)
     today = raw["PrevFireMask"] == 1
     top = int(np.argmax(risk[0]))
 
-    cards = st.columns(4)
+    agreement = model_agreement(members, value, crews, total)
+
+    cards = st.columns(5)
     cards[0].metric("Bugün yanan alan", f"{int(today.sum())} km²", border=True)
     cards[1].metric("Yarın beklenen", f"{risk.sum():.0f} km²", border=True)
     cards[2].metric("En riskli bölge", ZONE_NAMES[top], border=True,
                     help=f"Bu bölgede beklenen yangın alanı {risk[0, top]:.1f} km².")
-    cards[3].metric("Gerçekleşen", f"{int(fire.sum())} km²" if reveal else "gizli", border=True)
+    cards[3].metric("Model uyumu", f"%{100 * agreement:.0f}", border=True,
+                    help="5 modelin her biri ekipleri tek başına yerleştirseydi, ortalama planla aynı "
+                         "yere giden ekiplerin payı. Düşük uyum, geliştirme karolarında daha kötü "
+                         "dağıtımla birlikte görülmüştür. Bir doğruluk yüzdesi değildir.")
+    cards[4].metric("Gerçekleşen", f"{int(fire.sum())} km²" if reveal else "gizli", border=True)
+    # The threshold was measured with 10 crews and no population weighting.
+    if total == alloc.CREWS and strength == 0 and agreement < LOW_AGREEMENT:
+        st.warning("Modeller bu dağıtımda görece az hemfikir: planı dikkatle değerlendirin.", icon="⚠️")
 
     left, right = st.columns([3, 2], gap="large")
     with left:
@@ -424,10 +444,10 @@ def main():
         st.stop()
     tiles, size, _, comparison = load_index()
     tile, total, strength, reveal = scenario_picker(tiles, size)
-    raw, probability, truth, valid = load_tile(tile)
+    raw, probability, members, truth, valid = load_tile(tile)
     operation, layers, performance = st.tabs(["Operasyon", "Veri katmanları", "Model başarısı"])
     with operation:
-        operation_tab(tile, raw, probability, truth, valid, total, strength, reveal)
+        operation_tab(tile, raw, probability, members, truth, valid, total, strength, reveal)
     with layers:
         layers_tab(raw)
     with performance:

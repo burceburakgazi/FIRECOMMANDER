@@ -1,0 +1,57 @@
+{
+  "pixel_squared_error": {
+    "HighDisagreement": 0.006413744581947612,
+    "LowDisagreement": 0.006612926078275362,
+    "Difference95": [
+      -0.0006353154853408994,
+      0.0002525114321382303
+    ]
+  },
+  "zone_area_error_km2": {
+    "HighDisagreement": 1.8277739586228465,
+    "LowDisagreement": 1.615077022989153,
+    "Difference95": [
+      0.06279841775595087,
+      0.36910551662747637
+    ]
+  },
+  "zone_rank_correlation_with_error": {
+    "Disagreement": 0.8531274136886696,
+    "ExpectedArea": 0.9515787055757396
+  },
+  "plans": {
+    "Tiles": 1318,
+    "MedianAgreement": 0.96,
+    "AgreementThirds": [
+      0.94,
+      0.98
+    ],
+    "SuccessByAgreement": {
+      "lowest third": {
+        "MeanAgreement": 0.911025056947608,
+        "OfOracle": 0.8604729189343134
+      },
+      "middle third": {
+        "MeanAgreement": 0.9664090909090911,
+        "OfOracle": 0.9166623930979351
+      },
+      "highest third": {
+        "MeanAgreement": 0.9971753986332574,
+        "OfOracle": 0.9455229068710329
+      }
+    }
+  },
+  "plan_lost_share_at_similar_fire_size": {
+    "HighDisagreement": 0.14541464372780472,
+    "LowDisagreement": 0.0846200206601932,
+    "Difference95": [
+      0.04225518024119724,
+      0.08013989165707575
+    ]
+  },
+  "spread_quantiles_of_pixels_with_p_over_10": [
+    0.035182167514663173,
+    0.08042531862532862,
+    0.1409644641778515
+  ]
+}
