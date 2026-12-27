@@ -21,9 +21,8 @@ NAME, SEEDS = "v5b_n6000", final.SEEDS
 OUT = final.ROOT / "outputs" / "final_eval_clean"
 
 
-def main():
-    if (OUT / "result.json").exists():
-        raise SystemExit(f"Already evaluated: {OUT / 'result.json'}")
+def evaluate(split):
+    """Score the frozen models on one split; nothing is fitted here."""
     device = "cuda" if torch.cuda.is_available() else "cpu"
     frozen = json.loads((clean.RUNS / f"{NAME}_ensemble.json").read_text(encoding="utf-8"))
     threshold = frozen["Ensemble"]["Threshold"]
@@ -31,7 +30,7 @@ def main():
         calibration = f["x"], f["y"]
     models = alloc.load_models(NAME, SEEDS, device)
 
-    x, truth, valid = final.load("eval")
+    x, truth, valid = final.load(split)
     scores = alloc.predict(models, x, device)
     previous = (x[:, 0] == 1).numpy()
 
@@ -67,10 +66,16 @@ def main():
         random = fire.sum() * total / alloc.ZONES**2 * alloc.BENEFITS[0]
         allocation.append(dict(Crews=total, Strategy="random zones", OfOracle=float(random / best)))
 
-    result = dict(
+    return dict(
         Models=[f"{NAME}_seed{seed}" for seed in SEEDS], Threshold=threshold, Tiles=len(x),
         TilesWithFire=int(mask.sum()), ValidPixels=int(valid.sum()),
         FirePixels=int((truth & valid).sum()), Pixel=pixels, Allocation=allocation)
+
+
+def main():
+    if (OUT / "result.json").exists():
+        raise SystemExit(f"Already evaluated: {OUT / 'result.json'}")
+    result = evaluate("eval")
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "result.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     print(json.dumps(result, indent=2))

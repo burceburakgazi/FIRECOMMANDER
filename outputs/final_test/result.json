@@ -1,0 +1,109 @@
+{
+  "Overlap": {
+    "SharedGround": 0.9715808170515098,
+    "SameDate": 0.0,
+    "NextDayFireInATrainingInput": 0.0017761989342806395,
+    "AnswerInATrainingLabel": 0.0
+  },
+  "Models": [
+    "v5b_n6000_seed42",
+    "v5b_n6000_seed43",
+    "v5b_n6000_seed44",
+    "v5b_n6000_seed45",
+    "v5b_n6000_seed46"
+  ],
+  "Threshold": 0.45,
+  "Tiles": 1689,
+  "TilesWithFire": 1487,
+  "ValidPixels": 6727699,
+  "FirePixels": 84331,
+  "Pixel": {
+    "U-Net ensemble": {
+      "Dice": 0.42292687155923536,
+      "IoU": 0.26817201049984196,
+      "Precision": 0.3893994272657427,
+      "Recall": 0.4627716972406351,
+      "TP": 39026,
+      "FP": 61195,
+      "FN": 45305,
+      "TN": 6582173,
+      "AP": 0.3744762988029565,
+      "Dice95": [
+        0.40898694223245885,
+        0.436895200576525
+      ]
+    },
+    "persistence": {
+      "Dice": 0.30932562361325894,
+      "IoU": 0.18295990519140679,
+      "Precision": 0.3571949874998059,
+      "Recall": 0.27277039285671933,
+      "TP": 23003,
+      "FP": 41396,
+      "FN": 61328,
+      "TN": 6601972
+    }
+  },
+  "Allocation": [
+    {
+      "Crews": 3,
+      "Strategy": "U-Net prediction",
+      "OfOracle": 0.7596058491552622
+    },
+    {
+      "Crews": 3,
+      "Strategy": "persistence (today's fire)",
+      "OfOracle": 0.6800441494280408
+    },
+    {
+      "Crews": 3,
+      "Strategy": "today's fire + 2 px margin",
+      "OfOracle": 0.6790060969484347
+    },
+    {
+      "Crews": 3,
+      "Strategy": "random zones",
+      "OfOracle": 0.20364454945173827
+    },
+    {
+      "Crews": 5,
+      "Strategy": "U-Net prediction",
+      "OfOracle": 0.7886931736217163
+    },
+    {
+      "Crews": 5,
+      "Strategy": "persistence (today's fire)",
+      "OfOracle": 0.6867148520860173
+    },
+    {
+      "Crews": 5,
+      "Strategy": "today's fire + 2 px margin",
+      "OfOracle": 0.7003656188908067
+    },
+    {
+      "Crews": 5,
+      "Strategy": "random zones",
+      "OfOracle": 0.2621854309577225
+    },
+    {
+      "Crews": 10,
+      "Strategy": "U-Net prediction",
+      "OfOracle": 0.8598567756694612
+    },
+    {
+      "Crews": 10,
+      "Strategy": "persistence (today's fire)",
+      "OfOracle": 0.6955085304672894
+    },
+    {
+      "Crews": 10,
+      "Strategy": "today's fire + 2 px margin",
+      "OfOracle": 0.7475073562676022
+    },
+    {
+      "Crews": 10,
+      "Strategy": "random zones",
+      "OfOracle": 0.41040050487471963
+    }
+  ]
+}

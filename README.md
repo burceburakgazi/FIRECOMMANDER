@@ -8,9 +8,29 @@ Uydu ve hava verisi (gün t)  →  U-Net tahmini (gün t+1)  →  bölge riski  
 
 ## Sonuçlar
 
-### Ayrı test kümesi (`eval.zarr`, 1877 karo)
+### Test kümesi (`test.zarr`, 1689 karo)
 
-Temiz ayrımla eğitilen 5 modelin ortalaması, eşiği ve kalibrasyonu dondurulduktan sonra bu kümede **bir kez** ölçülmüştür. Projenin rapor edilecek asıl sonucu budur.
+Temiz ayrımla eğitilen 5 modelin ortalaması, eşiği ve kalibrasyonu dondurulduktan sonra, projede daha önce **hiç kullanılmamış** bu kümede **bir kez** ölçülmüştür (`src/49_test_eval.py`, `outputs/final_test/`). Projenin rapor edilecek asıl sonucu budur.
+
+| Yöntem | Dice | Precision | Recall |
+|---|---|---|---|
+| **U-Net ortalaması** | **%42,3** (%95 güven aralığı 40,9–43,7; AP 0,374) | %38,9 | %46,3 |
+| Bugünkü yangını kopyalamak (persistence) | %30,9 | %35,7 | %27,3 |
+
+Ekip dağıtımı (ertesi gün yangın olan 1487 karo, gerçek yangın bilinseydi yapılacak dağıtıma oran):
+
+| Yöntem | 3 ekip | 5 ekip | 10 ekip |
+|---|---|---|---|
+| **U-Net tahmini** | **%76,0** | **%78,9** | **%86,0** |
+| Bugünkü yangın + 2 km çevresi | %67,9 | %70,0 | %74,8 |
+| Bugünkü yangın | %68,0 | %68,7 | %69,6 |
+| Rastgele bölgeler | %20,4 | %26,2 | %41,0 |
+
+**Örtüşme denetimi:** test karolarının %97'si, modellerin kullandığı bir karoyla ortak arazi içerir; ancak hiçbirinde aynı tarihli eş yoktur ve hiçbirinin cevabı bir eğitim etiketinde bulunmaz (ertesi gün yangını bir eğitim girdisinde görünen karo oranı %0,2). Yani sonuç **yeni günler** için geçerlidir, yeni bölgeler için değil.
+
+### İkinci küme (`eval.zarr`, 1877 karo)
+
+Aynı dondurulmuş modeller bu kümede de bir kez ölçülmüştür.
 
 | Yöntem | Dice | Precision | Recall |
 |---|---|---|---|
@@ -28,7 +48,7 @@ Ekip dağıtımı (ertesi gün yangın olan 1673 karo, gerçek yangın bilinseyd
 
 `eval.zarr` daha önce eski modeller ve temel yöntemler için de kullanılmıştır, yani hiç görülmemiş bir küme değildir. Yeni modellerde bu kümeye bakılarak hiçbir seçim yapılmamıştır.
 
-Aşağıdaki sayılar **temiz geliştirme kümesinde** (1512 karo) ölçülmüştür. Model deneyleri bu kümede karşılaştırıldığı için değerler test kümesinden yüksektir.
+Aşağıdaki sayılar **temiz geliştirme kümesinde** (1512 karo) ölçülmüştür. Model deneyleri bu kümede karşılaştırıldığı için değerler iyimser olabilir.
 
 ### Yangın tahmini (piksel Dice)
 
@@ -53,7 +73,13 @@ Gerçek ertesi gün yangını bilinseydi yapılacak dağıtıma oran (ertesi gü
 
 [Next Day Wildfire Spread](https://arxiv.org/abs/2112.02447) (NDWS, Huot vd.): 64×64 km'lik karolar, piksel başına 1 km². Modelin 12 girdisi: bugünkü yangın maskesi, NDVI, yükseklik, ERC, PDSI, nüfus, yağış, özgül nem, rüzgâr yönü ve hızı, en düşük ve en yüksek sıcaklık.
 
-Ham veri depoda yoktur. Zarr biçimindeki `train.zarr` (14979 karo) ve `eval.zarr` (1877 karo) dosyaları `data/raw/ndws/` altına konmalıdır.
+Ham veri depoda yoktur. Kaynaklar:
+
+- [Hugging Face, Zarr biçimi](https://huggingface.co/datasets/TheRootOf3/next-day-wildfire-spread/tree/main/data) (CC BY 4.0): `train.zarr.zip` (1,3 GB), `eval.zarr.zip` (141 MB) ve `test.zarr.zip` (132 MB)
+- [Kaggle, özgün sürüm](https://www.kaggle.com/datasets/fantineh/next-day-wildfire-spread)
+- [Makale (Google Research)](https://research.google/pubs/next-day-wildfire-spread-a-machine-learning-dataset-to-predict-wildfire-spreading-from-remote-sensing-data/)
+
+Hugging Face dosyaları indirilip açılır ve `data/raw/ndws/train.zarr` (14979 karo) ile `data/raw/ndws/eval.zarr` (1877 karo) ve `data/raw/ndws/test.zarr` (1689 karo) olacak şekilde yerleştirilir.
 
 ## Kurulum
 
@@ -180,9 +206,10 @@ Tek seed (42). Referans ortalaması %43,5 ± 0,36.
 
 ## Sınırlar
 
-- **Geliştirme ve test farkı:** Dice geliştirme kümesinde %44,0, `eval.zarr`'da %36,4'tür. Persistence da %29,4'ten %21,7'ye düştüğü için test kümesi genel olarak daha zor görünmektedir, ancak farkın nedeni tam olarak açıklanamamıştır.
+- **Kümeler arası fark:** Dice geliştirme kümesinde %44,0, `test.zarr`'da %42,3, `eval.zarr`'da %36,4'tür. Persistence da `eval.zarr`'da belirgin biçimde düşük olduğu için (%21,7; diğerlerinde %29,4 ve %30,9) bu küme daha zor görünmektedir, ancak farkın nedeni tam olarak açıklanamamıştır.
 - **Önceki eğitim:** eski (sızıntılı) ayrımla eğitilen 5 modelin ortalaması `eval.zarr` üzerinde %34,2 Dice vermişti. Kayıtlar `outputs/final_eval/` altındadır.
 - **Ekip faydaları** varsayımdır, ölçülmüş bir söndürme etkisi değildir. Ulaşım süresi, arazi ve ekip tipi modellenmez.
+- **Yeni bölgeler:** test karolarının çoğu eğitimde görülen arazileri içerir; modelin hiç görmediği bir bölgedeki başarısı ölçülmemiştir.
 - **Coğrafya:** NDWS yalnızca ABD verisidir. Model başka bölgelere (ör. Muğla) doğrulanmadan uygulanamaz.
 - **Zaman:** tahmin yalnızca bir gün sonrası içindir.
 
@@ -201,3 +228,4 @@ Tek seed (42). Referans ortalaması %43,5 ± 0,36.
 | `47` | Ekip faydası varsayımlarına duyarlılık testi |
 | `48` | Model ayrışması ile hata ilişkisi |
 | `45` | Temiz modellerin `eval.zarr` üzerinde tek seferlik ölçümü (`outputs/final_eval_clean/`) |
+| `49` | `test.zarr` üzerinde tek seferlik ölçüm ve örtüşme denetimi (`outputs/final_test/`) |
