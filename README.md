@@ -99,6 +99,8 @@ foreach ($seed in 42..46) { .\.venv\Scripts\python.exe src\40_train_clean.py --s
 .\.venv\Scripts\python.exe -m streamlit run src\43_dashboard.py
 ```
 
+Operasyon sekmesindeki **"Neden bu bölge?"** bölümü, seçilen bölgenin riskine hangi girdilerin etki ettiğini gösterir: her girdi tek tek eğitim ortalamasıyla (bugünkü yangın: "yangın yok") değiştirilir ve beklenen yangın alanındaki fark ölçülür. Bu, modelin davranışını anlatır, neden-sonuç kanıtı değildir; girdiler birbiriyle ilişkili olduğu için etkiler toplanınca toplam riski vermez.
+
 Dashboard'da üç sekme vardır: **Operasyon** (risk haritası, ekip yerleşimi, gerçek sonuçla karşılaştırma), **Veri katmanları** (12 girdinin haritaları) ve **Model başarısı** (karşılaştırma grafikleri, deneyler, eğitim eğrileri).
 
 ## Yöntem
@@ -116,6 +118,18 @@ NDWS eğitim kümesinde aynı güne ait kaydırılmış (örtüşen) karolar ve 
 ### Ekip dağıtımı
 
 Her karo 4×4 = 16 bölgeye ayrılır. Model skorları gerçek yangın sıklığına kalibre edilir (isotonic regression) ve bölge başına beklenen yangın alanı hesaplanır. Ekipler en yüksek marjinal faydaya göre yerleştirilir: bölge başına en fazla 3 ekip, faydalar 0,50 / 0,25 / 0,10. Bu yapıda açgözlü (greedy) çözüm en iyi çözümdür; CP-SAT ile 100 karoda doğrulanır.
+
+### Nüfusa duyarlı dağıtım
+
+İsteğe bağlı ayar: yanan bir pikselin değeri `1 + güç × log10(1 + kişi/km²)` sayılır (`src/46_population.py`). Geliştirme kümesinde, güç = 1 ile:
+
+| Ekip | Kapsanan nüfus (yalnızca alan → nüfus ağırlıklı) | Kazancın %95 güven aralığı (puan) | Alan skoru değişimi |
+|---|---|---|---|
+| 3 | %70,5 → %74,0 | +0,8 – +6,7 | −1,1 puan |
+| 5 | %78,8 → %79,8 | +0,1 – +2,3 | −0,9 puan |
+| 10 | %89,3 → %89,5 | 0,0 – +0,3 | −0,3 puan |
+
+Etki yalnızca ekip az olduğunda anlamlıdır: yanan piksellerin yalnızca %16'sında kayıtlı nüfus vardır. Nüfus ağırlıklı skorda (alan × değer) bu kural, yalnızca alana göre dağıtımı **geçmemektedir** (10 ekipte %90,2'ye karşı %90,4); kazanç yalnızca kapsanan nüfustadır. Ağırlık bir politika tercihidir, ölçülmüş bir zarar modeli değildir. Altyapı verisi yoktur.
 
 ## Denenen ve işe yaramayanlar
 
@@ -155,4 +169,5 @@ Tek seed (42). Referans ortalaması %43,5 ± 0,36.
 | `38`–`39` | Sızıntı teşhisi ve temiz veri ayrımı |
 | `40`, `42`, `44` | Eğitim, model ortalaması, alternatif mimari |
 | `41`, `43` | Ekip dağıtımı ve dashboard |
+| `46` | Nüfusa duyarlı ekip dağıtımı |
 | `45` | Temiz modellerin `eval.zarr` üzerinde tek seferlik ölçümü (`outputs/final_eval_clean/`) |

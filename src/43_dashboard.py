@@ -18,6 +18,7 @@ import zarr
 final = importlib.import_module("37_final_eval")
 alloc = importlib.import_module("41_allocation")
 clean = importlib.import_module("40_train_clean")
+population = importlib.import_module("46_population")
 
 NAME, SEEDS = "v5b_n6000", final.SEEDS
 RESULTS = alloc.OUT / f"{NAME}_seeds{'-'.join(map(str, SEEDS))}"
@@ -73,6 +74,45 @@ def load_tile(tile):
     group = zarr.open_group(str(final.NDWS / "train.zarr"), mode="r")
     raw = {key: np.asarray(group[key][tile], dtype=float) for key in LAYERS}
     return raw, probability, truth[0], valid[0]
+
+
+@st.cache_data(show_spinner="Açıklama hesaplanıyor...")
+def explain_tile(tile):
+    """(12 inputs, 16 zones): expected fire area lost or gained when one input is
+    replaced by its training average (today's fire: by "no fire")."""
+    models, device = load_models()
+    x = final.load("train", np.array([tile]))[0]
+    names = final.data.INPUT_CHANNELS
+    variants = x.repeat(len(names) + 1, 1, 1, 1)
+    for channel in range(len(names)):
+        variants[channel + 1, channel] = 0
+    risk = alloc.zone_sum(np.interp(alloc.predict(models, variants, device), *load_index()[2]))
+    return risk[0] - risk[1:]
+
+
+def explanation(tile, default_zone):
+    st.subheader("Neden bu bölge?")
+    zone = st.selectbox("Bölge", range(len(ZONE_NAMES)), index=default_zone,
+                        format_func=ZONE_NAMES.__getitem__, key=f"zone_{tile}")
+    effect = explain_tile(tile)[:, zone]
+    names = np.array([LAYERS[key][0] for key in final.data.INPUT_CHANNELS])
+    order = np.argsort(-np.abs(effect))[:6]
+    figure = go.Figure(go.Bar(
+        y=names[order], x=effect[order], orientation="h",
+        marker_color=[ORANGE if v > 0 else BLUE for v in effect[order]],
+        text=[f"{v:+.2f}" for v in effect[order]], textposition="outside", cliponaxis=False,
+        hovertemplate="%{y}: %{x:+.2f} km²<extra></extra>"))
+    figure.update_yaxes(autorange="reversed")
+    limit = max(float(np.abs(effect).max()), 0.05) * 1.3
+    figure.update_xaxes(range=[-limit, limit], title="Beklenen yangın alanına etkisi (km²)",
+                        gridcolor=GRID, zerolinecolor="#77766f")
+    figure.update_layout(height=300, margin=dict(l=0, r=0, t=10, b=0), plot_bgcolor="white",
+                         barcornerradius=4)
+    st.plotly_chart(figure, width="stretch")
+    st.caption("Turuncu: bu girdi bölgenin riskini artırıyor. Mavi: azaltıyor. Her girdi tek tek "
+               "ortalama değeriyle (bugünkü yangın: 'yangın yok' ile) değiştirilip tahmin yeniden "
+               "hesaplanır. En etkili 6 girdi gösterilir. Bu, modelin davranışını anlatır; "
+               "neden-sonuç kanıtı değildir ve etkiler toplanınca toplam riski vermez.")
 
 
 def heat(z, scale, **kwargs):
@@ -175,7 +215,7 @@ def crew_curve(risk, total):
 
 
 def scenario_picker(tiles, size):
-    """Sidebar controls; returns (tile, crews, reveal)."""
+    """Sidebar controls; returns (tile, crews, population strength, reveal)."""
     with st.sidebar:
         st.header("Senaryo")
         choice = st.segmented_control("Bugünkü yangın büyüklüğü", ["Hepsi", "Küçük", "Orta", "Büyük"],
@@ -202,15 +242,22 @@ def scenario_picker(tiles, size):
                             format_func=lambda t: f"#{t} · {areas[t]} km² yanıyor")
         st.header("Kaynak")
         total = st.slider("Ekip sayısı", 1, 24, alloc.CREWS)
+        strength = st.slider(
+            "Nüfus önceliği", 0.0, 2.0, 0.0, 0.5,
+            help="0: ekipler yalnızca yangın alanına göre gider. Büyüdükçe insanların yaşadığı "
+                 "piksellerdeki yangın daha değerli sayılır. Bu bir politika tercihidir.")
         reveal = st.toggle("Ertesi günün gerçek sonucunu aç")
         st.caption(f"Bölge başına en fazla {alloc.CAPACITY} ekip. Ekip faydaları (0,50 / 0,25 / 0,10) "
                    "varsayımdır, ölçülmüş söndürme etkisi değildir.")
-    return tile, total, reveal
+    return tile, total, strength, reveal
 
 
-def operation_tab(raw, probability, truth, valid, total, reveal):
+def operation_tab(tile, raw, probability, truth, valid, total, strength, reveal):
     risk = alloc.zone_sum(probability[None])
-    crews = alloc.allocate(risk, total)[0]
+    value = population.value_map(raw["population"], strength)
+    priority = alloc.zone_sum((probability * value)[None])
+    crews = alloc.allocate(priority, total)[0]
+    people = np.where(np.isfinite(raw["population"]), raw["population"], 0).clip(min=0)
     fire = alloc.zone_sum((truth & valid)[None].astype(float))
     today = raw["PrevFireMask"] == 1
     top = int(np.argmax(risk[0]))
@@ -240,10 +287,11 @@ def operation_tab(raw, probability, truth, valid, total, reveal):
             else:
                 nearby = torch.nn.functional.max_pool2d(
                     torch.from_numpy(today.astype(np.float32))[None, None], 5, 1, 2)[0].numpy()
-                best = (fire * alloc.CUMULATIVE[alloc.allocate(fire, total)]).sum()
-                simple = alloc.allocate(alloc.zone_sum(nearby), total)
-                model_score = 100 * (fire[0] * alloc.CUMULATIVE[crews]).sum() / best
-                simple_score = 100 * (fire * alloc.CUMULATIVE[simple]).sum() / best
+                weighted = alloc.zone_sum(((truth & valid) * value)[None])
+                best = (weighted * alloc.CUMULATIVE[alloc.allocate(weighted, total)]).sum()
+                simple = alloc.allocate(alloc.zone_sum(nearby * value), total)
+                model_score = 100 * (weighted[0] * alloc.CUMULATIVE[crews]).sum() / best
+                simple_score = 100 * (weighted * alloc.CUMULATIVE[simple]).sum() / best
                 a, b = st.columns(2)
                 a.metric("Dağıtım başarısı", f"%{model_score:.0f}",
                          f"{model_score - simple_score:+.0f} puan", border=True,
@@ -251,13 +299,25 @@ def operation_tab(raw, probability, truth, valid, total, reveal):
                               "bugünkü yangının 2 km çevresine ekip gönderen basit yönteme göredir.")
                 b.metric("Kapsanan yangın", f"%{100 * fire[0][crews > 0].sum() / fire.sum():.0f}",
                          border=True, help="Ekip giden bölgelerdeki gerçek yangının payı.")
+                exposed = alloc.zone_sum(((truth & valid) * people)[None])[0]
+                if exposed.sum() >= 1:
+                    st.metric("Kapsanan nüfus", f"%{100 * exposed[crews > 0].sum() / exposed.sum():.0f}",
+                              border=True, help="Gerçekten yanan piksellerde yaşayan nüfusun, "
+                                                "ekip giden bölgelerde kalan payı.")
+                else:
+                    st.caption("Bu senaryoda yanan alanda kayıtlı nüfus yok.")
         st.subheader("Bölge riskleri (ilk 8)")
         st.plotly_chart(zone_bars(risk[0], crews, fire[0] if reveal else None), width="stretch")
         st.subheader("Ekip eklemek ne kazandırır?")
-        st.plotly_chart(crew_curve(risk, total), width="stretch")
+        st.plotly_chart(crew_curve(priority, total), width="stretch")
+
+    explanation(tile, int(np.argmax(priority[0])))
 
     with st.expander("Tüm bölgeler (tablo)"):
-        table = pd.DataFrame({"Bölge": ZONE_NAMES, "Beklenen (km²)": risk[0].round(1), "Ekip": crews})
+        table = pd.DataFrame({
+            "Bölge": ZONE_NAMES, "Beklenen (km²)": risk[0].round(1),
+            "Risk altındaki nüfus": alloc.zone_sum((probability * people)[None])[0].round().astype(int),
+            "Ekip": crews})
         if reveal:
             table["Gerçek (km²)"] = fire[0].astype(int)
         st.dataframe(table.sort_values("Beklenen (km²)", ascending=False), hide_index=True,
@@ -363,11 +423,11 @@ def main():
         st.error("Sonuç dosyaları yok. Önce `python src/41_allocation.py` çalıştırın.")
         st.stop()
     tiles, size, _, comparison = load_index()
-    tile, total, reveal = scenario_picker(tiles, size)
+    tile, total, strength, reveal = scenario_picker(tiles, size)
     raw, probability, truth, valid = load_tile(tile)
     operation, layers, performance = st.tabs(["Operasyon", "Veri katmanları", "Model başarısı"])
     with operation:
-        operation_tab(raw, probability, truth, valid, total, reveal)
+        operation_tab(tile, raw, probability, truth, valid, total, strength, reveal)
     with layers:
         layers_tab(raw)
     with performance:

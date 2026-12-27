@@ -1,0 +1,158 @@
+[
+  {
+    "Crews": 3,
+    "Strength": 0.0,
+    "WeightedOfOracle": 0.7994992852511776,
+    "AreaOnlyRuleWeighted": 0.7994992852511776,
+    "AreaOfOracle": 0.7994992852511776,
+    "PeopleCovered": 0.7046950767877459,
+    "TilesChanged": 0.0,
+    "PeopleGain95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "Crews": 3,
+    "Strength": 0.5,
+    "WeightedOfOracle": 0.7917417515323487,
+    "AreaOnlyRuleWeighted": 0.7966443245934198,
+    "AreaOfOracle": 0.7936113953615536,
+    "PeopleCovered": 0.7350143505675826,
+    "TilesChanged": 0.08664021164021164,
+    "PeopleGain95": [
+      0.006,
+      0.0605
+    ]
+  },
+  {
+    "Crews": 3,
+    "Strength": 1.0,
+    "WeightedOfOracle": 0.7851737155875272,
+    "AreaOnlyRuleWeighted": 0.7931006940485016,
+    "AreaOfOracle": 0.7882898365060891,
+    "PeopleCovered": 0.7395969501413057,
+    "TilesChanged": 0.15079365079365079,
+    "PeopleGain95": [
+      0.0084,
+      0.067
+    ]
+  },
+  {
+    "Crews": 3,
+    "Strength": 2.0,
+    "WeightedOfOracle": 0.7769650297298148,
+    "AreaOnlyRuleWeighted": 0.7856716169759798,
+    "AreaOfOracle": 0.7814938640961747,
+    "PeopleCovered": 0.7438624160845968,
+    "TilesChanged": 0.22486772486772486,
+    "PeopleGain95": [
+      0.0126,
+      0.0726
+    ]
+  },
+  {
+    "Crews": 5,
+    "Strength": 0.0,
+    "WeightedOfOracle": 0.8359802698512667,
+    "AreaOnlyRuleWeighted": 0.8359802698512667,
+    "AreaOfOracle": 0.8359802698512667,
+    "PeopleCovered": 0.7884920473653034,
+    "TilesChanged": 0.0,
+    "PeopleGain95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "Crews": 5,
+    "Strength": 0.5,
+    "WeightedOfOracle": 0.8299355611767653,
+    "AreaOnlyRuleWeighted": 0.8325494811371882,
+    "AreaOfOracle": 0.8323043336078676,
+    "PeopleCovered": 0.7938755396272322,
+    "TilesChanged": 0.10846560846560846,
+    "PeopleGain95": [
+      -0.0016,
+      0.0179
+    ]
+  },
+  {
+    "Crews": 5,
+    "Strength": 1.0,
+    "WeightedOfOracle": 0.8240722318757613,
+    "AreaOnlyRuleWeighted": 0.8287675589193384,
+    "AreaOfOracle": 0.8273097233661159,
+    "PeopleCovered": 0.7979474240008331,
+    "TilesChanged": 0.18386243386243387,
+    "PeopleGain95": [
+      0.001,
+      0.0228
+    ]
+  },
+  {
+    "Crews": 5,
+    "Strength": 2.0,
+    "WeightedOfOracle": 0.8190074663783262,
+    "AreaOnlyRuleWeighted": 0.8214360627273037,
+    "AreaOfOracle": 0.8231992757133859,
+    "PeopleCovered": 0.7990644196004467,
+    "TilesChanged": 0.2830687830687831,
+    "PeopleGain95": [
+      0.0019,
+      0.024
+    ]
+  },
+  {
+    "Crews": 10,
+    "Strength": 0.0,
+    "WeightedOfOracle": 0.907772312558144,
+    "AreaOnlyRuleWeighted": 0.907772312558144,
+    "AreaOfOracle": 0.907772312558144,
+    "PeopleCovered": 0.8932313492808451,
+    "TilesChanged": 0.0,
+    "PeopleGain95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "Crews": 10,
+    "Strength": 0.5,
+    "WeightedOfOracle": 0.9040419721022457,
+    "AreaOnlyRuleWeighted": 0.9056995138539105,
+    "AreaOfOracle": 0.9057432143755467,
+    "PeopleCovered": 0.8946227969992205,
+    "TilesChanged": 0.17328042328042328,
+    "PeopleGain95": [
+      -0.0,
+      0.0034
+    ]
+  },
+  {
+    "Crews": 10,
+    "Strength": 1.0,
+    "WeightedOfOracle": 0.9019419099370297,
+    "AreaOnlyRuleWeighted": 0.9036859628880757,
+    "AreaOfOracle": 0.9050150978865367,
+    "PeopleCovered": 0.894748344405865,
+    "TilesChanged": 0.2724867724867725,
+    "PeopleGain95": [
+      0.0001,
+      0.0034
+    ]
+  },
+  {
+    "Crews": 10,
+    "Strength": 2.0,
+    "WeightedOfOracle": 0.899093629798554,
+    "AreaOnlyRuleWeighted": 0.8998996729748044,
+    "AreaOfOracle": 0.9043519703072891,
+    "PeopleCovered": 0.8955946658453995,
+    "TilesChanged": 0.36904761904761907,
+    "PeopleGain95": [
+      0.0005,
+      0.0048
+    ]
+  }
+]
