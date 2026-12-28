@@ -22,6 +22,7 @@ population = importlib.import_module("46_population")
 
 NAME, SEEDS = "v5b_n6000", final.SEEDS
 RESULTS = alloc.OUT / f"{NAME}_seeds{'-'.join(map(str, SEEDS))}"
+TEST_RESULT = final.ROOT / "outputs" / "final_test" / "result.json"
 # Lower third of model agreement on the development tiles (Step 48, 10 crews).
 LOW_AGREEMENT = 0.94
 ZONE_NAMES = [f"{row}{col}" for row in "ABCD" for col in range(1, 5)]
@@ -388,20 +389,49 @@ def experiment_label(name):
     return labels.get(name, name)
 
 
-def performance_tab(comparison):
-    st.subheader("Ekip dağıtımı: kusursuz bilgiye oran")
+def strategy_bars(rows):
+    """Grouped bars: share of the perfect-information plan, per crew count."""
     figure = go.Figure()
     for (key, label), color in zip(STRATEGIES.items(), [BLUE, "#77766f", "#b9b8b2", "#dcdbd5"]):
-        rows = comparison[comparison["Strategy"] == key]
+        part = rows[rows["Strategy"] == key]
         figure.add_trace(go.Bar(
-            x=[f"{c} ekip" for c in rows["Crews"]], y=rows["OfOracle"] * 100, name=label,
-            marker_color=color, text=(rows["OfOracle"] * 100).round(0), textposition="outside",
+            x=[f"{c} ekip" for c in part["Crews"]], y=part["OfOracle"] * 100, name=label,
+            marker_color=color, text=(part["OfOracle"] * 100).round(0), textposition="outside",
             hovertemplate=label + ": %{y:.1f}%<extra></extra>"))
     figure.update_yaxes(range=[0, 108], gridcolor=GRID, title="%")
     figure.update_layout(height=360, plot_bgcolor="white", barcornerradius=4, bargroupgap=0.05,
                          margin=dict(l=0, r=0, t=10, b=0), legend=dict(orientation="h", y=1.12))
-    st.plotly_chart(figure, width="stretch")
-    st.caption(f"Ertesi gün yangın olan {int(comparison['Tiles'].iloc[0])} geliştirme karosu.")
+    return figure
+
+
+def test_result():
+    """The one-time Step 49 measurement; this is the number to report."""
+    if not TEST_RESULT.exists():
+        return
+    result = json.loads(TEST_RESULT.read_text(encoding="utf-8"))
+    model, simple = result["Pixel"]["U-Net ensemble"], result["Pixel"]["persistence"]
+    st.subheader("Test sonucu (raporlanacak)")
+    st.caption(f"Projede daha önce hiç kullanılmamış {result['Tiles']} karo, tek seferlik ölçüm. "
+               "Aynı tarihli karo eğitimde yok; arazinin çoğu ise eğitimde görüldü, bu yüzden sonuç "
+               "yeni günler için geçerlidir, yeni bölgeler için değil.")
+    cards = st.columns(3)
+    for card, (key, title) in zip(cards, (("Dice", "Piksel Dice"), ("Precision", "Precision"),
+                                          ("Recall", "Recall"))):
+        card.metric(title, f"%{100 * model[key]:.1f}", f"{100 * (model[key] - simple[key]):+.1f} puan",
+                    border=True, help=f"Bugünkü yangını kopyalayan yöntem: %{100 * simple[key]:.1f}")
+    st.plotly_chart(strategy_bars(pd.DataFrame(result["Allocation"])), width="stretch", key="test_bars")
+    st.caption(f"Ekip dağıtımı, ertesi gün yangın olan {result['TilesWithFire']} test karosu: "
+               "gerçek yangın bilinseydi yapılacak dağıtıma oran.")
+
+
+def performance_tab(comparison):
+    test_result()
+    st.divider()
+    st.subheader("Geliştirme kümesi: ekip dağıtımı")
+    st.plotly_chart(strategy_bars(comparison), width="stretch", key="dev_bars")
+    st.caption(f"Ertesi gün yangın olan {int(comparison['Tiles'].iloc[0])} geliştirme karosu. Modeller "
+               "bu kümede karşılaştırıldığı için değerler iyimser olabilir. Aşağıdaki deneyler de "
+               "bu kümededir.")
 
     left, right = st.columns(2, gap="large")
     runs = [json.loads(path.read_text(encoding="utf-8"))
